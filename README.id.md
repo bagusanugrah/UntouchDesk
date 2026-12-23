@@ -31,7 +31,10 @@
 - **Pairing QR Sekali Saja**: Cukup scan sekali, dan HP serta PC tetap saling mengenali sebagai perangkat tepercaya tanpa perlu scan ulang saat pindah jaringan.
 - **Tiga Mode Koneksi (LAN WiFi, Internet & Tailscale)**: Mengutamakan **LAN WiFi** yang cepat dan bisa dipakai tanpa kuota internet saat satu jaringan, mendukung mode **Internet** saat berada di luar jaringan yang sama, serta menyediakan mode **Tailscale** opsional untuk koneksi jauh yang lebih lancar saat jaringan internet biasa terasa lambat.
 - **Pindah Jaringan Mulus**: Saat PC atau HP ganti WiFi atau data seluler, koneksi tetap terjaga tanpa perlu pairing ulang.
-- **Kontrol Sentuh Responsif & Zoom 1x–5x**: Sentuh layar HP dan kursor langsung bergerak tepat di bawah jari di semua level zoom (`1x`–`5x`), lengkap dengan tap klik kiri, double-tap klik ganda, tahan untuk drag-and-drop, serta gestur dua jari untuk zoom, pan, dan klik kanan.
+- **Kontrol Sentuh Presisi, Indikator Sentuhan & Zoom 1x–5x**: Sentuh area layar PC dan kursor langsung bergerak tepat di bawah jari di semua level zoom (`1x`–`5x`). Titik sentuhan kecil kontras ganda tetap jelas di background terang maupun gelap, dan sentuhan di area hitam di luar layar PC diabaikan otomatis.
+- **Keyboard Langsung (Real-Time)**: Tap ikon keyboard di dock untuk langsung mengetik ke PC — setiap huruf, Backspace, Enter, emoji, dan shortcut (`Ctrl`/`Alt`/`Shift`/`Win` + huruf) langsung berefek tanpa kotak teks perantara.
+- **Scroll Pad Khusus**: Buka kotak **Scroll Pad** semi-transparan di tengah layar untuk scroll vertikal & horizontal dengan halus tanpa takut kepencet klik.
+- **Rotasi Otomatis & Dock Adaptif**: Memiringkan HP otomatis beralih antara Portrait dan Landscape layar penuh. Dock selalu tampil di Portrait dan otomatis sembunyi di Landscape (geser ke atas dari tepi bawah untuk memunculkannya), lengkap dengan tombol **Enter** jelas di kiri `Ctrl`, tombol **Klik Kanan**, serta ikon panah & backspace berukuran besar.
 - **Mini-map Saat Zoom**: Memudahkan navigasi area layar PC saat diperbesar.
 - **Auto-Minimize**: Jendela `UntouchDesk Host` otomatis bersembunyi begitu HP berhasil terhubung.
 - **Ringan & Cepat**: Dirancang untuk kendali harian yang responsif dengan penggunaan resource minimal.
@@ -145,13 +148,16 @@ Kalau koneksi internet biasa atau jaringan seluler terasa kurang lancar, mode **
 3. Di **HP Android**, install **Tailscale** dari Google Play Store, login dengan **akun yang sama**, lalu pastikan statusnya **aktif (ON)**.
 4. Scan kode QR (atau langsung hubungkan kembali jika sebelumnya sudah pernah pairing).
 
-### Ringkasan Gestur di HP Android
-- **1 Jari Geser**: Memindahkan kursor tepat di bawah jari (aktif di semua level zoom `1x`–`5x`).
+### Kontrol & Gestur di HP Android
+- **1 Jari Geser (di dalam layar PC)**: Memindahkan kursor tepat di bawah jari di semua level zoom (`1x`–`5x`). Area hitam di luar layar PC diabaikan otomatis.
 - **Ketuk Cepat (Tap)**: Klik kiri.
 - **Ketuk Dua Kali (Double-Tap)**: Klik ganda (double-click).
 - **Tahan ~0,4 Detik lalu Geser**: Drag-and-drop.
 - **2 Jari Cubit / Geser**: Zoom in/out (`1x`–`5x`) dan pan layar.
-- **2 Jari Ketuk**: Klik kanan.
+- **2 Jari Ketuk / Tombol `Klik Kanan`**: Klik kanan.
+- **Scroll Pad (Dock)**: Memunculkan kotak semi-transparan di tengah layar khusus untuk scroll vertikal & horizontal tanpa memicu klik.
+- **Keyboard Langsung (Dock)**: Ketik langsung ke kolom aktif di PC secara real-time (mendukung Backspace, Enter, emoji, dan shortcut `Ctrl`/`Alt`/`Shift`/`Win`).
+- **Rotasi Otomatis & Dock**: Miringkan HP untuk otomatis pindah antara Portrait dan Landscape layar penuh. Di Landscape, dock otomatis sembunyi setelah 4 detik — geser ke atas dari tepi bawah untuk memunculkannya kembali.
 
 ---
 

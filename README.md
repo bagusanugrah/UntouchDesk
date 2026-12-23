@@ -31,7 +31,10 @@
 - **One-Time QR Pairing**: Pair once and your phone and PC stay connected as trusted devices. No need to re-scan when switching networks.
 - **Three Connection Modes (LAN WiFi, Internet & Tailscale)**: Prioritizes fast local **LAN WiFi** (works even without internet data) when on the same network, supports **Internet** mode when you are away, and includes an optional **Tailscale** mode for smoother direct connections when regular mobile/internet networks feel slow.
 - **Seamless Network Switching**: Switching WiFi or mobile data keeps your connection alive without needing to pair again.
-- **Responsive Touch Control & 1x–5x Zoom**: Touch the phone screen and the cursor moves right under your finger at every zoom level (`1x`–`5x`), with tap for left-click, double-tap for double-click, press-and-hold for drag-and-drop, and two-finger gestures for zoom, pan, and right-click.
+- **Responsive Touch Control, Precision Dot & 1x–5x Zoom**: Touch the PC screen area and the cursor moves right under your finger at every zoom level (`1x`–`5x`). A small dual-contrast touch ring stays visible on both light and dark backgrounds, while touches in the black margins outside the PC screen are safely ignored.
+- **Live Direct Keyboard**: Tap the keyboard icon in the dock to type straight into your PC in real time — every letter, Backspace, Enter, emoji, and modifier shortcut (`Ctrl`/`Alt`/`Shift`/`Win` + key) applies instantly with no separate text box.
+- **Dedicated Scroll Pad**: Open the translucent **Scroll Pad** in the center of the screen for smooth vertical and horizontal scrolling without accidental clicks or cursor jumps.
+- **Auto-Rotation & Adaptive Dock**: Tilting your phone automatically switches between Portrait and full-screen Landscape. The dock stays pinned in Portrait and auto-hides in Landscape (swipe up from the bottom edge to bring it back), featuring a prominent **Enter** button next to `Ctrl`, a **Right-Click** button, and large arrow & backspace icons.
 - **Zoom Mini-map**: Makes navigating zoomed-in areas of your PC screen effortless.
 - **Auto-Minimize**: The `UntouchDesk Host` window automatically hides once your phone connects.
 - **Fast & Lightweight**: Designed for smooth, low-latency everyday control with minimal resource usage.
@@ -145,13 +148,16 @@ If your regular internet or mobile network feels sluggish, **Tailscale** mode of
 3. On your **Android phone**, install **Tailscale** from Google Play Store, sign in with the **same account**, and switch it **ON**.
 4. Scan the QR code (or reconnect if already paired).
 
-### Android Touch Gestures
-- **1-Finger Drag**: Moves the cursor directly under your finger (works at all zoom levels `1x`–`5x`).
+### Android Controls & Gestures
+- **1-Finger Drag (inside PC screen)**: Moves the cursor directly under your finger at all zoom levels (`1x`–`5x`). Black areas outside the PC screen are safely ignored.
 - **Quick Tap**: Left-click.
 - **Double-Tap**: Double-click.
 - **Hold (~0.4s) & Drag**: Drag-and-drop.
 - **2-Finger Pinch / Drag**: Zoom in/out (`1x`–`5x`) and pan.
-- **2-Finger Tap**: Right-click.
+- **2-Finger Tap / `Right-Click` Button**: Right-click.
+- **Scroll Pad (Dock)**: Opens a semi-transparent centered box strictly for smooth vertical & horizontal scrolling (no clicks).
+- **Direct Keyboard (Dock)**: Type straight into any active field on your PC in real time (supports Backspace, Enter, emoji, and `Ctrl`/`Alt`/`Shift`/`Win` shortcuts).
+- **Auto-Rotate & Dock**: Tilt your phone to switch automatically between Portrait and full-screen Landscape. In Landscape, the dock auto-hides after 4 seconds — swipe up from the bottom edge to bring it back.
 
 ---
 
