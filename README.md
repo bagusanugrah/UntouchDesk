@@ -111,13 +111,14 @@ Perintah `apt install` akan otomatis menyelesaikan dependensi runtime yang dibut
 chmod +x UntouchDesk-Host-<versi>-x86_64.AppImage
 ./UntouchDesk-Host-<versi>-x86_64.AppImage
 ```
-> Pastikan dependensi runtime (`gtk3`, `gstreamer1`, `nodejs`) sudah terpasang di sistem. Pada beberapa distro, menjalankan AppImage membutuhkan **FUSE 2** (`libfuse2` / `fuse2`), atau jalankan dengan opsi `--appimage-extract-and-run`.
+> **Otomatis cek & install dependensi:** Saat dibuka pertama kali, `.AppImage` otomatis memeriksa dependensi runtime (`gtk3`, `gstreamer1`, `pipewire-gstreamer`, `nodejs`). Jika ada yang belum terpasang, akan muncul dialog konfirmasi untuk memasangnya otomatis melalui `pkexec` (cukup masukkan password sistem).  
+> Pada beberapa distro, menjalankan AppImage membutuhkan **FUSE 2** (`libfuse2` / `fuse2`), atau jalankan dengan opsi `--appimage-extract-and-run`.
 
 ### 4. Windows 10 / 11 (`.exe`)
 1. Unduh `UntouchDesk-Host-<versi>-Setup-x64.exe` dari halaman Releases.
-2. Jalankan file installer dan ikuti panduan di layar.
-3. Centang opsi shortcut Desktop jika diinginkan.
-4. Setelah selesai, buka **UntouchDesk Host** dari Start Menu.
+2. Jalankan file installer dan klik **Yes** pada popup izin Administrator (UAC).
+3. Installer akan otomatis memeriksa dan memasang dependensi yang belum tersedia (`VC++ Redistributable x64`, `Node.js LTS`, dan `FFmpeg`) melalui `winget`.
+4. Centang opsi shortcut Desktop jika diinginkan, lalu buka **UntouchDesk Host** dari Start Menu.
 
 ---
 
