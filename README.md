@@ -5,7 +5,11 @@
 <h1 align="center">UntouchDesk</h1>
 
 <p align="center">
-  <strong>Kendalikan PC dari HP Android dengan latensi rendah, pairing QR sekali saja, dan tema hitam-putih minimalis.</strong>
+  <strong>Control your PC from your Android phone with low latency, one-time QR pairing, and a minimal monochrome UI.</strong>
+</p>
+
+<p align="center">
+  <strong>English</strong> &nbsp;|&nbsp; <a href="README.id.md">Bahasa Indonesia</a>
 </p>
 
 <p align="center">
@@ -18,159 +22,158 @@
 
 ---
 
-> Repositori ini khusus untuk **distribusi installer PC (`UntouchDesk Host`)** dan dokumentasi pengguna.
-> Aplikasi Android **UntouchDesk** akan dipublikasikan secara terpisah melalui **Google Play Store**.
+> This repository is dedicated to **PC installer distribution (`UntouchDesk Host`)** and user documentation.
+> The **UntouchDesk** Android app will be published separately on the **Google Play Store**.
 
-## Fitur Utama
+## Key Features
 
-- **Tanpa Ribet Terminal**: Aplikasi desktop `UntouchDesk Host` hadir dengan antarmuka grafis hitam-putih yang simpel — tinggal klik **Mulai Server**, lalu scan QR dari HP Android.
-- **Pairing QR Sekali Saja**: Setelah dipasangkan, HP dan PC saling mengenali melalui identitas kriptografi permanen (Ed25519 + X25519 + ChaCha20-Poly1305). Tidak perlu scan ulang saat berpindah jaringan.
-- **Jalur Ganda Otomatis (LAN WiFi + Internet)**: Prioritas koneksi lokal **LAN WiFi** tanpa kuota/internet bila satu jaringan, dengan perpindahan otomatis ke jalur **Internet** saat berada di luar jaringan yang sama.
-- **Roaming Mulus**: Saat PC atau HP berganti WiFi/jaringan seluler, koneksi diperbarui otomatis tanpa memutus sesi pairing.
-- **Kontrol Sentuh Responsif & Zoom 1x–5x**: Sentuh layar HP dan kursor langsung bergerak tepat di bawah jari di semua level zoom (1x hingga 5x), lengkap dengan tap klik kiri, double-tap klik ganda, tahan untuk drag-and-drop, serta gestur dua jari untuk zoom, pan, dan klik kanan.
-- **Mini-map Saat Zoom**: Memudahkan navigasi area layar PC saat diperbesar.
-- **Auto-Minimize**: Jendela `UntouchDesk Host` otomatis bersembunyi begitu HP berhasil terhubung.
-- **Ringan & Cepat**: Mesin host ditulis dalam **Rust** dengan protokol **WebRTC** (peer-to-peer bila jaringan memungkinkan).
+- **Zero Terminal Hassle**: `UntouchDesk Host` comes with a clean black-and-white desktop interface — just click **Start Server** and scan the QR code from your Android phone.
+- **One-Time QR Pairing**: Once paired, your phone and PC recognize each other via a persistent cryptographic identity (`Ed25519` + `X25519` + `ChaCha20-Poly1305`). No need to re-scan when switching networks.
+- **Dual Connection Path (LAN WiFi + Internet)**: Prioritizes local **LAN WiFi** (zero internet data needed) when on the same network, with automatic fallback to **Internet** when on different networks.
+- **Seamless Roaming**: Switching WiFi or mobile data automatically refreshes the connection without breaking your pairing session.
+- **Responsive Touch Control & 1x–5x Zoom**: Touch the phone screen and the cursor snaps directly under your finger at every zoom level (`1x`–`5x`), with tap for left-click, double-tap for double-click, press-and-hold for drag-and-drop, and two-finger gestures for pinch-zoom, pan, and right-click.
+- **Zoom Mini-map**: Makes navigating zoomed-in areas of your PC screen effortless.
+- **Auto-Minimize**: The `UntouchDesk Host` window automatically hides once your phone connects.
+- **Fast & Lightweight**: Powered by a **Rust** host engine and **WebRTC** (direct peer-to-peer whenever the network allows).
 
 ---
 
-## Unduh Installer PC (`UntouchDesk Host`)
+## Download PC Installers (`UntouchDesk Host`)
 
-Semua paket installer resmi tersedia di halaman **[GitHub Releases](https://github.com/bagusanugrah/UntouchDesk/releases/latest)**.
+All official installers are available on the **[GitHub Releases](https://github.com/bagusanugrah/UntouchDesk/releases)** page.
 
-| Sistem Operasi / Distro | Format File | Nama File |
+| OS / Distribution | Format | File Name |
 | :--- | :--- | :--- |
-| **Fedora, RHEL, Rocky, AlmaLinux, openSUSE** | `.rpm` | `UntouchDesk-Host-<versi>-x86_64.rpm` |
-| **Ubuntu, Debian, Linux Mint, Pop!_OS** | `.deb` | `UntouchDesk-Host-<versi>-x86_64.deb` |
-| **Arch, Manjaro, EndeavourOS, NixOS, Linux lainnya** | `.AppImage` | `UntouchDesk-Host-<versi>-x86_64.AppImage` |
-| **Windows 10 / 11 (64-bit)** | `.exe` | `UntouchDesk-Host-<versi>-Setup-x64.exe` |
+| **Fedora, RHEL, Rocky, AlmaLinux, openSUSE** | `.rpm` | `UntouchDesk-Host-<version>-x86_64.rpm` |
+| **Ubuntu, Debian, Linux Mint, Pop!_OS** | `.deb` | `UntouchDesk-Host-<version>-x86_64.deb` |
+| **Arch, Manjaro, EndeavourOS, NixOS, other Linux** | `.AppImage` | `UntouchDesk-Host-<version>-x86_64.AppImage` |
+| **Windows 10 / 11 (64-bit)** | `.exe` | `UntouchDesk-Host-<version>-Setup-x64.exe` |
 
-> **Aplikasi Android:** Tidak disediakan dalam bentuk `.apk` di repositori ini karena akan dirilis melalui **Google Play Store**.
+> **Android App:** Not distributed as an `.apk` in this repository — it will be released via the **Google Play Store**.
 
 ---
 
-## Sistem Operasi yang Kompatibel
+## Compatible Operating Systems
 
 ### PC (`UntouchDesk Host`)
 - **Linux (x86_64 / 64-bit)**
   - Fedora (Workstation / GNOME Wayland & X11)
   - RHEL, Rocky Linux, AlmaLinux, openSUSE (via `.rpm`)
   - Ubuntu 22.04+, Debian 12+, Linux Mint, Pop!_OS (via `.deb`)
-  - Arch Linux, Manjaro, EndeavourOS, NixOS, dan distro berbasis glibc x86_64 lainnya (via `.AppImage`)
-  - Dukungan sesi: **Wayland** (melalui `xdg-desktop-portal` / PipeWire) dan **X11**.
+  - Arch Linux, Manjaro, EndeavourOS, NixOS, and other glibc-based x86_64 distros (via `.AppImage`)
+  - Session support: **Wayland** (via `xdg-desktop-portal` / PipeWire) and **X11**.
 - **Windows (x64 / 64-bit)**
   - Windows 10 (64-bit)
   - Windows 11 (64-bit)
 
-### Perangkat Mobile (`UntouchDesk`)
-- **Android 7.0 (Nougat, API 24)** atau lebih baru.
-- Mendukung berbagai ukuran layar smartphone maupun tablet Android.
+### Mobile (`UntouchDesk`)
+- **Android 7.0 (Nougat, API 24)** or newer.
+- Adapts across Android smartphones and tablets of all screen sizes.
 
 ---
 
-## Kebutuhan Minimum (Minimum Requirements)
+## Minimum Requirements
 
 ### PC Host
-| Komponen | Minimum | Rekomendasi |
+| Component | Minimum | Recommended |
 | :--- | :--- | :--- |
-| **Arsitektur** | x86_64 (64-bit) | x86_64 (64-bit) |
-| **CPU** | Dual-core 64-bit | Quad-core atau lebih tinggi |
-| **RAM** | 4 GB | 8 GB atau lebih |
-| **Penyimpanan** | 150 MB ruang kosong | 500 MB ruang kosong |
-| **GPU** | Dukungan grafis standar | Mendukung encoding hardware (mis. VA-API di Linux) |
-| **Jaringan** | WiFi / LAN lokal atau Internet | WiFi 5 GHz / LAN untuk latensi terendah |
-| **Dependensi Runtime (Linux)** | `gtk3`, `gstreamer1`, `gstreamer1-plugins-base`, `gstreamer1-plugins-good`, `nodejs` | Tambahan `openh264` / VA-API plugin & `wl-clipboard` |
+| **Architecture** | x86_64 (64-bit) | x86_64 (64-bit) |
+| **CPU** | Dual-core 64-bit | Quad-core or higher |
+| **RAM** | 4 GB | 8 GB or more |
+| **Storage** | 150 MB free space | 500 MB free space |
+| **GPU** | Standard display adapter | Hardware encoding support (e.g., VA-API on Linux) |
+| **Network** | Local WiFi / LAN or Internet | 5 GHz WiFi / wired LAN for lowest latency |
+| **Runtime Dependencies (Linux)** | `gtk3`, `gstreamer1`, `gstreamer1-plugins-base`, `gstreamer1-plugins-good`, `gstreamer1-plugins-bad`, `pipewire-gstreamer`, `nodejs` | Auto-installed by `.deb`/`.rpm` package manager and `.AppImage` launcher |
 
-### HP / Tablet Android
-| Komponen | Minimum | Rekomendasi |
+### Android Phone / Tablet
+| Component | Minimum | Recommended |
 | :--- | :--- | :--- |
-| **Sistem Operasi** | Android 7.0 (API 24) | Android 10+ |
-| **RAM** | 2 GB | 4 GB atau lebih |
-| **Penyimpanan** | 120 MB ruang kosong | 250 MB ruang kosong |
-| **Kamera** | Diperlukan saat scan QR pertama | Kamera belakang dengan autofokus |
-| **Jaringan** | WiFi / 4G / 5G | WiFi 5 GHz atau 4G+/5G stabil |
+| **OS** | Android 7.0 (API 24) | Android 10+ |
+| **RAM** | 2 GB | 4 GB or more |
+| **Storage** | 120 MB free space | 250 MB free space |
+| **Camera** | Required for initial QR pairing | Rear camera with autofocus |
+| **Network** | WiFi / 4G / 5G | 5 GHz WiFi or stable 4G+/5G |
 
 ---
 
-## Cara Instalasi
+## Installation
 
 ### 1. Fedora / RHEL / openSUSE (`.rpm`)
 ```bash
-sudo dnf install ./UntouchDesk-Host-<versi>-x86_64.rpm
+sudo dnf install ./UntouchDesk-Host-<version>-x86_64.rpm
 ```
-*(Untuk openSUSE: `sudo zypper install ./UntouchDesk-Host-<versi>-x86_64.rpm`)*
+*(On openSUSE: `sudo zypper install ./UntouchDesk-Host-<version>-x86_64.rpm`)*  
+Your package manager automatically installs required dependencies after asking for permission/password.
 
 ### 2. Ubuntu / Debian / Linux Mint / Pop!_OS (`.deb`)
 ```bash
-sudo apt install ./UntouchDesk-Host-<versi>-x86_64.deb
+sudo apt install ./UntouchDesk-Host-<version>-x86_64.deb
 ```
-Perintah `apt install` akan otomatis menyelesaikan dependensi runtime yang dibutuhkan.
+`apt install` (or double-clicking via your Software Center) automatically downloads and installs all required runtime dependencies.
 
-### 3. Distro Linux Lainnya (`.AppImage`)
+### 3. Other Linux Distros (`.AppImage`)
 ```bash
-chmod +x UntouchDesk-Host-<versi>-x86_64.AppImage
-./UntouchDesk-Host-<versi>-x86_64.AppImage
+chmod +x UntouchDesk-Host-<version>-x86_64.AppImage
+./UntouchDesk-Host-<version>-x86_64.AppImage
 ```
-> **Otomatis cek & install dependensi:** Saat dibuka pertama kali, `.AppImage` otomatis memeriksa dependensi runtime (`gtk3`, `gstreamer1`, `pipewire-gstreamer`, `nodejs`). Jika ada yang belum terpasang, akan muncul dialog konfirmasi untuk memasangnya otomatis melalui `pkexec` (cukup masukkan password sistem).  
-> Pada beberapa distro, menjalankan AppImage membutuhkan **FUSE 2** (`libfuse2` / `fuse2`), atau jalankan dengan opsi `--appimage-extract-and-run`.
+> **Automatic dependency setup:** On first launch, the `.AppImage` checks for required runtime components (`gtk3`, `gstreamer1`, `pipewire-gstreamer`, `nodejs`). If anything is missing, a dialog prompts you to install them automatically via `pkexec` (just enter your system password).  
+> On some distributions, running AppImages requires **FUSE 2** (`libfuse2` / `fuse2`), or you can run with `--appimage-extract-and-run`.
 
 ### 4. Windows 10 / 11 (`.exe`)
-1. Unduh `UntouchDesk-Host-<versi>-Setup-x64.exe` dari halaman Releases.
-2. Jalankan file installer dan klik **Yes** pada popup izin Administrator (UAC).
-3. Installer akan otomatis memeriksa dan memasang dependensi yang belum tersedia (`VC++ Redistributable x64`, `Node.js LTS`, dan `FFmpeg`) melalui `winget`.
-4. Centang opsi shortcut Desktop jika diinginkan, lalu buka **UntouchDesk Host** dari Start Menu.
+1. Download `UntouchDesk-Host-<version>-Setup-x64.exe` from the Releases page.
+2. Run the installer and click **Yes** on the Administrator permission prompt (UAC).
+3. The installer automatically checks and installs missing dependencies (`VC++ Redistributable x64`, `Node.js LTS`, and `FFmpeg`) via `winget`.
+4. Optionally create a Desktop shortcut, then launch **UntouchDesk Host** from the Start Menu.
 
 ---
 
-## Panduan Mulai Cepat
+## Quick Start
 
-1. Buka **UntouchDesk Host** di PC.
-2. Pilih mode jalur koneksi: **LAN WiFi** (satu jaringan lokal, tidak butuh kuota) atau **Internet**.
-3. Klik **Mulai Server** — pada Linux Wayland pertama kali, setujui dialog izin berbagi layar & kontrol input yang muncul dari sistem.
-4. Kode **QR** akan tampil di sebelah kanan jendela.
-5. Buka aplikasi **UntouchDesk** di HP Android, lalu scan kode QR tersebut.
-6. Setelah terhubung, jendela host di PC dapat otomatis diminimalkan dan layar PC langsung tampil di HP.
+1. Open **UntouchDesk Host** on your PC.
+2. Choose your connection mode: **LAN WiFi** (same local network, zero internet data) or **Internet**.
+3. Click **Start Server** — on Linux Wayland, approve the system screen-sharing & remote input prompt on first run.
+4. A **QR code** appears on the right side of the window.
+5. Open **UntouchDesk** on your Android phone and scan the QR code.
+6. Once connected, the host window can auto-minimize and your PC screen streams directly to your phone.
 
-### Ringkasan Gestur di HP Android
-- **1 Jari Geser**: Memindahkan kursor langsung di bawah jari (aktif di semua level zoom 1x–5x).
-- **Ketuk Cepat (Tap)**: Klik kiri.
-- **Ketuk Dua Kali (Double-Tap)**: Klik ganda (double-click).
-- **Tahan ~0,4 Detik lalu Geser**: Drag-and-drop.
-- **2 Jari Cubit / Geser**: Zoom in/out (1x–5x) dan pan layar.
-- **2 Jari Ketuk**: Klik kanan.
-
----
-
-## Keamanan & Privasi
-
-- **Enkripsi End-to-End**: Pesan signaling dan negosiasi koneksi diamankan dengan kriptografi kunci publik (**Ed25519** untuk tanda tangan identitas, **X25519** untuk pertukaran kunci, dan **ChaCha20-Poly1305** untuk enkripsi payload).
-- **Media Terenkripsi WebRTC**: Aliran video layar dan channel input dilindungi oleh enkripsi standar WebRTC (DTLS/SRTP).
-- **Server Signaling Privat**: Alamat endpoint signaling tidak ditampilkan secara terbuka di antarmuka aplikasi maupun log pengguna.
-- **Kontrol Perangkat Tepercaya**: Pairing disimpan lokal di masing-masing perangkat (`~/.config/remote-pc/host_state.json` di Linux dan `%APPDATA%\remote-pc\host_state.json` di Windows).
+### Android Touch Gestures
+- **1-Finger Drag**: Moves the cursor directly beneath your finger (works at all zoom levels `1x`–`5x`).
+- **Quick Tap**: Left-click.
+- **Double-Tap**: Double-click.
+- **Hold (~0.4s) & Drag**: Drag-and-drop.
+- **2-Finger Pinch / Drag**: Zoom in/out (`1x`–`5x`) and pan.
+- **2-Finger Tap**: Right-click.
 
 ---
 
-## Pemecahan Masalah (Troubleshooting)
+## Security & Privacy
 
-- **Layar hitam atau izin ditolak di Linux Wayland (GNOME)**
-  Pastikan `xdg-desktop-portal` dan `xdg-desktop-portal-gnome` aktif. Saat pertama kali klik **Mulai Server**, setujui izin *Remote Desktop / Screen Sharing* di dialog sistem. Setelah disetujui, izin akan disimpan otomatis lewat *restore token*.
-- **Koneksi jalur Internet gagal di jaringan seluler tertentu**
-  Beberapa operator seluler menginterupsi sertifikat TLS pada domain signaling. Solusinya:
-  - Gunakan mode **LAN WiFi** jika HP dan PC berada di WiFi yang sama.
-  - Atau aktifkan **Private DNS** di Pengaturan Android (misalnya `1dot1dot1dot1.cloudflare-dns.com`).
-- **AppImage tidak bisa dibuka**
-  Pastikan izin eksekusi sudah diberikan (`chmod +x UntouchDesk-Host-*.AppImage`). Jika muncul error FUSE, pasang `libfuse2` atau jalankan:
+- **End-to-End Encryption**: Signaling and connection negotiation are protected with public-key cryptography (**Ed25519** identity signatures, **X25519** key exchange, and **ChaCha20-Poly1305** payload encryption).
+- **Encrypted WebRTC Media**: Video stream and control channels are protected by standard WebRTC encryption (DTLS/SRTP).
+- **Private Signaling Endpoints**: Signaling server addresses are never exposed in the app UI or user logs.
+- **Local Trusted Device Store**: Pairing state is stored locally on each device (`~/.config/remote-pc/host_state.json` on Linux and `%APPDATA%\remote-pc\host_state.json` on Windows).
+
+---
+
+## Troubleshooting
+
+- **Black screen or denied permission on Linux Wayland (GNOME)**
+  Make sure `xdg-desktop-portal` and `xdg-desktop-portal-gnome` are active. Approve the *Remote Desktop / Screen Sharing* prompt on first launch; permissions are saved automatically via a restore token.
+- **Internet mode fails on certain mobile carriers**
+  Some cellular carriers intercept TLS certificates on signaling domains. You can:
+  - Switch to **LAN WiFi** mode when your phone and PC share the same WiFi network.
+  - Or enable **Private DNS** in Android Settings (e.g., `1dot1dot1dot1.cloudflare-dns.com`).
+- **AppImage fails to launch**
+  Ensure it is executable (`chmod +x UntouchDesk-Host-*.AppImage`). If you hit a FUSE error, install `libfuse2` or run:
   ```bash
-  ./UntouchDesk-Host-<versi>-x86_64.AppImage --appimage-extract-and-run
+  ./UntouchDesk-Host-<version>-x86_64.AppImage --appimage-extract-and-run
   ```
-- **Suara/video tidak berjalan di Linux**
-  Pastikan paket `gstreamer1`, `gstreamer1-plugins-base`, `gstreamer1-plugins-good`, dan `openh264` (atau `gstreamer1-plugins-bad` pada Ubuntu/Debian) sudah terpasang.
-- **Windows SmartScreen menampilkan peringatan**
-  Karena rilis awal mungkin belum ditandatangani dengan sertifikat *code signing* berbayar, klik **More info → Run anyway** hanya jika file diunduh langsung dari halaman Releases resmi repositori ini.
+- **Windows SmartScreen warning**
+  Early development builds may not yet be code-signed. Click **More info → Run anyway** only when downloaded directly from this repository's official Releases page.
 
 ---
 
 <p align="center">
-  Dibuat oleh <strong>Bagus Anugrah</strong> &bull;
+  Built by <strong>Bagus Anugrah</strong> &bull;
   <a href="https://github.com/bagusanugrah/UntouchDesk/releases">Releases</a>
 </p>
