@@ -137,10 +137,13 @@ chmod +x UntouchDesk-Host-<versi>-x86_64.AppImage
 
 ### Cara Menggunakan Mode Tailscale (Opsional — Jika Mode Internet Terasa Lambat)
 Kalau koneksi internet biasa atau jaringan seluler terasa kurang lancar, mode **Tailscale** memberikan koneksi privat yang ngebut mirip LAN meski beda jaringan:
-1. Install **Tailscale** di **PC** (Linux/Windows) dan di **HP Android** (melalui Google Play Store).
-2. Login menggunakan **akun Tailscale yang sama** di kedua perangkat, lalu pastikan status Tailscale **aktif (ON)**.
-3. Buka **UntouchDesk Host** di PC dan pilih mode **Tailscale**.
-4. Klik **Mulai Server**, lalu scan QR (atau langsung hubungkan kembali jika sebelumnya sudah pernah pairing).
+1. Buka **UntouchDesk Host** di PC, pilih mode **Tailscale**, lalu klik **Mulai Server**.
+2. Aplikasi akan membantu otomatis:
+   - Jika Tailscale **belum terpasang**, halaman download resmi otomatis terbuka di browser.
+   - Jika Tailscale **belum login**, halaman login Tailscale otomatis terbuka di browser — cukup login, dan **UntouchDesk Host** langsung lanjut menyala otomatis.
+   - Status login (dan tombol **Logout**) juga tampil langsung di bawah pilihan **Tailscale**.
+3. Di **HP Android**, install **Tailscale** dari Google Play Store, login dengan **akun yang sama**, lalu pastikan statusnya **aktif (ON)**.
+4. Scan kode QR (atau langsung hubungkan kembali jika sebelumnya sudah pernah pairing).
 
 ### Ringkasan Gestur di HP Android
 - **1 Jari Geser**: Memindahkan kursor tepat di bawah jari (aktif di semua level zoom `1x`–`5x`).

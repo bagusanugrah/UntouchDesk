@@ -137,10 +137,13 @@ chmod +x UntouchDesk-Host-<version>-x86_64.AppImage
 
 ### Using Tailscale Mode (Optional — Recommended if Internet Mode Feels Slow)
 If your regular internet or mobile network feels sluggish, **Tailscale** mode offers a fast, private connection similar to LAN even across different networks:
-1. Install **Tailscale** on both your **PC** (Linux or Windows) and your **Android phone** (from Google Play Store).
-2. Sign in to the **same Tailscale account** on both devices and turn Tailscale **ON**.
-3. Open **UntouchDesk Host** on your PC and select **Tailscale** under connection mode.
-4. Click **Start Server**, then scan the QR code (or reconnect if already paired).
+1. Open **UntouchDesk Host** on your PC, select **Tailscale**, and click **Start Server**.
+2. The app handles setup automatically:
+   - If Tailscale is **not installed yet**, the official download page opens automatically in your browser.
+   - If Tailscale is **not logged in yet**, your browser opens automatically to the Tailscale login page — just sign in and **UntouchDesk Host** continues starting on its own.
+   - You can also check your live login status (or **Logout**) right inside the app under the **Tailscale** option.
+3. On your **Android phone**, install **Tailscale** from Google Play Store, sign in with the **same account**, and switch it **ON**.
+4. Scan the QR code (or reconnect if already paired).
 
 ### Android Touch Gestures
 - **1-Finger Drag**: Moves the cursor directly under your finger (works at all zoom levels `1x`–`5x`).
