@@ -1,0 +1,182 @@
+<p align="center">
+  <img src="assets/untouchdesk-ud-512.png" alt="UntouchDesk Logo" width="128" height="128" />
+</p>
+
+<h1 align="center">UntouchDesk</h1>
+
+<p align="center">
+  <strong>Kendalikan PC dari HP Android dengan latensi rendah, pairing QR sekali saja, dan tema hitam-putih minimalis.</strong>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> &nbsp;|&nbsp; <strong>Bahasa Indonesia</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/bagusanugrah/UntouchDesk/releases/latest">
+    <img src="https://img.shields.io/badge/Releases-Download%20Installer-000000?style=for-the-badge&logo=github" alt="Download Installer" />
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20Android-1A1A1A?style=for-the-badge" alt="Platform" />
+  <img src="https://img.shields.io/badge/Connection-LAN%20%26%20Internet-1A1A1A?style=for-the-badge" alt="Connection" />
+</p>
+
+---
+
+> Repositori ini khusus untuk **distribusi installer PC (`UntouchDesk Host`)** dan dokumentasi pengguna.
+> Aplikasi Android **UntouchDesk** akan dipublikasikan secara terpisah melalui **Google Play Store**.
+
+## Fitur Utama
+
+- **Tanpa Ribet Terminal**: Aplikasi desktop `UntouchDesk Host` hadir dengan antarmuka grafis hitam-putih yang simpel — tinggal klik **Mulai Server**, lalu scan QR dari HP Android.
+- **Pairing QR Sekali Saja**: Cukup scan sekali, dan HP serta PC tetap saling mengenali sebagai perangkat tepercaya tanpa perlu scan ulang saat pindah jaringan.
+- **Tiga Mode Koneksi (LAN WiFi, Internet & Tailscale)**: Mengutamakan **LAN WiFi** yang cepat dan bisa dipakai tanpa kuota internet saat satu jaringan, mendukung mode **Internet** saat berada di luar jaringan yang sama, serta menyediakan mode **Tailscale** opsional untuk koneksi jauh yang lebih lancar saat jaringan internet biasa terasa lambat.
+- **Pindah Jaringan Mulus**: Saat PC atau HP ganti WiFi atau data seluler, koneksi tetap terjaga tanpa perlu pairing ulang.
+- **Kontrol Sentuh Responsif & Zoom 1x–5x**: Sentuh layar HP dan kursor langsung bergerak tepat di bawah jari di semua level zoom (`1x`–`5x`), lengkap dengan tap klik kiri, double-tap klik ganda, tahan untuk drag-and-drop, serta gestur dua jari untuk zoom, pan, dan klik kanan.
+- **Mini-map Saat Zoom**: Memudahkan navigasi area layar PC saat diperbesar.
+- **Auto-Minimize**: Jendela `UntouchDesk Host` otomatis bersembunyi begitu HP berhasil terhubung.
+- **Ringan & Cepat**: Dirancang untuk kendali harian yang responsif dengan penggunaan resource minimal.
+
+---
+
+## Unduh Installer PC (`UntouchDesk Host`)
+
+Semua paket installer resmi tersedia di halaman **[GitHub Releases](https://github.com/bagusanugrah/UntouchDesk/releases)**.
+
+| Sistem Operasi / Distro | Format File | Nama File |
+| :--- | :--- | :--- |
+| **Fedora, RHEL, Rocky, AlmaLinux, openSUSE** | `.rpm` | `UntouchDesk-Host-<versi>-x86_64.rpm` |
+| **Ubuntu, Debian, Linux Mint, Pop!_OS** | `.deb` | `UntouchDesk-Host-<versi>-x86_64.deb` |
+| **Arch, Manjaro, EndeavourOS, NixOS, Linux lainnya** | `.AppImage` | `UntouchDesk-Host-<versi>-x86_64.AppImage` |
+| **Windows 10 / 11 (64-bit)** | `.exe` | `UntouchDesk-Host-<versi>-Setup-x64.exe` |
+
+> **Aplikasi Android:** Tidak disediakan dalam bentuk `.apk` di repositori ini karena akan dirilis melalui **Google Play Store**.
+
+---
+
+## Sistem Operasi yang Kompatibel
+
+### PC (`UntouchDesk Host`)
+- **Linux (64-bit / x86_64)**
+  - Fedora, RHEL, Rocky Linux, AlmaLinux, openSUSE (`.rpm`)
+  - Ubuntu 22.04+, Debian 12+, Linux Mint, Pop!_OS (`.deb`)
+  - Arch Linux, Manjaro, EndeavourOS, NixOS, dan distro Linux 64-bit lainnya (`.AppImage`)
+  - Berjalan di sesi desktop **Wayland** maupun **X11**.
+- **Windows (64-bit / x64)**
+  - Windows 10 (64-bit)
+  - Windows 11 (64-bit)
+
+### Perangkat Mobile (`UntouchDesk`)
+- **Android 7.0 (Nougat)** atau lebih baru.
+- Menyesuaikan untuk berbagai ukuran layar smartphone maupun tablet Android.
+
+---
+
+## Kebutuhan Minimum (Minimum Requirements)
+
+### PC Host
+| Komponen | Minimum | Rekomendasi |
+| :--- | :--- | :--- |
+| **Arsitektur** | 64-bit (x86_64) | 64-bit (x86_64) |
+| **CPU** | Dual-core 64-bit | Quad-core atau lebih tinggi |
+| **RAM** | 4 GB | 8 GB atau lebih |
+| **Penyimpanan** | 150 MB ruang kosong | 500 MB ruang kosong |
+| **Jaringan** | WiFi / LAN lokal atau Internet | WiFi 5 GHz / LAN untuk latensi terendah |
+
+> Semua komponen sistem yang diperlukan akan dipasang otomatis saat instalasi (atau saat pertama kali dijalankan untuk `.AppImage`).
+
+### HP / Tablet Android
+| Komponen | Minimum | Rekomendasi |
+| :--- | :--- | :--- |
+| **Sistem Operasi** | Android 7.0 | Android 10+ |
+| **RAM** | 2 GB | 4 GB atau lebih |
+| **Penyimpanan** | 120 MB ruang kosong | 250 MB ruang kosong |
+| **Kamera** | Diperlukan saat scan QR pertama | Kamera belakang dengan autofokus |
+| **Jaringan** | WiFi / 4G / 5G | WiFi 5 GHz atau 4G+/5G stabil |
+
+---
+
+## Cara Instalasi
+
+### 1. Fedora / RHEL / openSUSE (`.rpm`)
+```bash
+sudo dnf install ./UntouchDesk-Host-<versi>-x86_64.rpm
+```
+*(Untuk openSUSE: `sudo zypper install ./UntouchDesk-Host-<versi>-x86_64.rpm`)*  
+Seluruh komponen sistem yang diperlukan otomatis terpasang setelah Anda menyetujui izin.
+
+### 2. Ubuntu / Debian / Linux Mint / Pop!_OS (`.deb`)
+```bash
+sudo apt install ./UntouchDesk-Host-<versi>-x86_64.deb
+```
+Instalasi lewat `apt` (atau klik ganda di Software Center) akan otomatis menyiapkan seluruh kebutuhan aplikasi.
+
+### 3. Distro Linux Lainnya (`.AppImage`)
+```bash
+chmod +x UntouchDesk-Host-<versi>-x86_64.AppImage
+./UntouchDesk-Host-<versi>-x86_64.AppImage
+```
+> Saat dibuka pertama kali, `.AppImage` otomatis memeriksa PC Anda dan menawarkan instalasi sekali klik jika ada komponen yang kurang (cukup masukkan password sistem saat diminta).  
+> Jika distro Anda kesulitan membuka AppImage secara langsung, coba jalankan dengan tambahan opsi `--appimage-extract-and-run`.
+
+### 4. Windows 10 / 11 (`.exe`)
+1. Unduh `UntouchDesk-Host-<versi>-Setup-x64.exe` dari halaman Releases.
+2. Jalankan installer dan setujui popup izin Administrator.
+3. Tunggu proses instalasi selesai menyiapkan semua kebutuhan secara otomatis.
+4. Centang opsi shortcut Desktop jika diinginkan, lalu buka **UntouchDesk Host** dari Start Menu.
+
+---
+
+## Panduan Mulai Cepat
+
+1. Buka **UntouchDesk Host** di PC.
+2. Pilih mode koneksi: **LAN WiFi** (default — paling ngebut dan bisa tanpa internet saat satu WiFi), **Internet**, atau **Tailscale**.
+3. Klik **Mulai Server** — pada Linux, setujui dialog izin berbagi layar & kontrol input saat pertama kali muncul.
+4. Kode **QR** akan tampil di sebelah kanan jendela.
+5. Buka aplikasi **UntouchDesk** di HP Android, lalu scan kode QR tersebut.
+6. Setelah terhubung, jendela host otomatis diminimalkan dan layar PC langsung tampil di HP.
+
+### Cara Menggunakan Mode Tailscale (Opsional — Jika Mode Internet Terasa Lambat)
+Kalau koneksi internet biasa atau jaringan seluler terasa kurang lancar, mode **Tailscale** memberikan koneksi privat yang ngebut mirip LAN meski beda jaringan:
+1. Install **Tailscale** di **PC** (Linux/Windows) dan di **HP Android** (melalui Google Play Store).
+2. Login menggunakan **akun Tailscale yang sama** di kedua perangkat, lalu pastikan status Tailscale **aktif (ON)**.
+3. Buka **UntouchDesk Host** di PC dan pilih mode **Tailscale**.
+4. Klik **Mulai Server**, lalu scan QR (atau langsung hubungkan kembali jika sebelumnya sudah pernah pairing).
+
+### Ringkasan Gestur di HP Android
+- **1 Jari Geser**: Memindahkan kursor tepat di bawah jari (aktif di semua level zoom `1x`–`5x`).
+- **Ketuk Cepat (Tap)**: Klik kiri.
+- **Ketuk Dua Kali (Double-Tap)**: Klik ganda (double-click).
+- **Tahan ~0,4 Detik lalu Geser**: Drag-and-drop.
+- **2 Jari Cubit / Geser**: Zoom in/out (`1x`–`5x`) dan pan layar.
+- **2 Jari Ketuk**: Klik kanan.
+
+---
+
+## Keamanan & Privasi
+
+- **Terlindungi End-to-End**: Proses pairing dan sesi kendali dilindungi enkripsi end-to-end antara HP dan PC Anda.
+- **Hanya Perangkat Tepercaya**: Hanya perangkat yang sudah menyelesaikan pairing QR sekali yang dapat terhubung ke PC Anda.
+- **Data Pairing Tersimpan Lokal**: Informasi perangkat tepercaya disimpan secara lokal di masing-masing perangkat.
+
+---
+
+## Pemecahan Masalah (Troubleshooting)
+
+- **Layar hitam atau izin ditolak di Linux**
+  Setujui dialog izin *Remote Desktop / Screen Sharing* yang muncul saat pertama kali menjalankan aplikasi. Setelah disetujui, izin akan diingat otomatis.
+- **Mode Internet gagal terhubung di jaringan seluler tertentu**
+  Beberapa operator seluler membatasi koneksi tertentu. Gunakan mode **LAN WiFi** saat HP dan PC berada di WiFi yang sama, atau aktifkan **Private DNS** di Pengaturan Android (misalnya `1dot1dot1dot1.cloudflare-dns.com`).
+- **AppImage tidak bisa dibuka**
+  Pastikan izin eksekusi sudah diberikan (`chmod +x UntouchDesk-Host-*.AppImage`), atau jalankan dengan:
+  ```bash
+  ./UntouchDesk-Host-<versi>-x86_64.AppImage --appimage-extract-and-run
+  ```
+- **Windows SmartScreen menampilkan peringatan**
+  Rilis awal mungkin memunculkan peringatan SmartScreen. Klik **More info → Run anyway** hanya jika file diunduh langsung dari halaman Releases resmi repositori ini.
+
+---
+
+<p align="center">
+  Dibuat oleh <strong>Bagus Anugrah</strong> &bull;
+  <a href="https://github.com/bagusanugrah/UntouchDesk/releases">Releases</a>
+</p>

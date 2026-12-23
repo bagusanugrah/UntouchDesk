@@ -1,0 +1,182 @@
+<p align="center">
+  <img src="assets/untouchdesk-ud-512.png" alt="UntouchDesk Logo" width="128" height="128" />
+</p>
+
+<h1 align="center">UntouchDesk</h1>
+
+<p align="center">
+  <strong>Control your PC from your Android phone with low latency, one-time QR pairing, and a minimal monochrome UI.</strong>
+</p>
+
+<p align="center">
+  <strong>English</strong> &nbsp;|&nbsp; <a href="README.id.md">Bahasa Indonesia</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/bagusanugrah/UntouchDesk/releases/latest">
+    <img src="https://img.shields.io/badge/Releases-Download%20Installer-000000?style=for-the-badge&logo=github" alt="Download Installer" />
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20Android-1A1A1A?style=for-the-badge" alt="Platform" />
+  <img src="https://img.shields.io/badge/Connection-LAN%20%26%20Internet-1A1A1A?style=for-the-badge" alt="Connection" />
+</p>
+
+---
+
+> This repository is dedicated to **PC installer distribution (`UntouchDesk Host`)** and user documentation.
+> The **UntouchDesk** Android app will be published separately on the **Google Play Store**.
+
+## Key Features
+
+- **Zero Terminal Hassle**: `UntouchDesk Host` comes with a clean black-and-white desktop interface — just click **Start Server** and scan the QR code from your Android phone.
+- **One-Time QR Pairing**: Pair once and your phone and PC stay connected as trusted devices. No need to re-scan when switching networks.
+- **Three Connection Modes (LAN WiFi, Internet & Tailscale)**: Prioritizes fast local **LAN WiFi** (works even without internet data) when on the same network, supports **Internet** mode when you are away, and includes an optional **Tailscale** mode for smoother direct connections when regular mobile/internet networks feel slow.
+- **Seamless Network Switching**: Switching WiFi or mobile data keeps your connection alive without needing to pair again.
+- **Responsive Touch Control & 1x–5x Zoom**: Touch the phone screen and the cursor moves right under your finger at every zoom level (`1x`–`5x`), with tap for left-click, double-tap for double-click, press-and-hold for drag-and-drop, and two-finger gestures for zoom, pan, and right-click.
+- **Zoom Mini-map**: Makes navigating zoomed-in areas of your PC screen effortless.
+- **Auto-Minimize**: The `UntouchDesk Host` window automatically hides once your phone connects.
+- **Fast & Lightweight**: Designed for smooth, low-latency everyday control with minimal resource usage.
+
+---
+
+## Download PC Installers (`UntouchDesk Host`)
+
+All official installers are available on the **[GitHub Releases](https://github.com/bagusanugrah/UntouchDesk/releases)** page.
+
+| OS / Distribution | Format | File Name |
+| :--- | :--- | :--- |
+| **Fedora, RHEL, Rocky, AlmaLinux, openSUSE** | `.rpm` | `UntouchDesk-Host-<version>-x86_64.rpm` |
+| **Ubuntu, Debian, Linux Mint, Pop!_OS** | `.deb` | `UntouchDesk-Host-<version>-x86_64.deb` |
+| **Arch, Manjaro, EndeavourOS, NixOS, other Linux** | `.AppImage` | `UntouchDesk-Host-<version>-x86_64.AppImage` |
+| **Windows 10 / 11 (64-bit)** | `.exe` | `UntouchDesk-Host-<version>-Setup-x64.exe` |
+
+> **Android App:** Not distributed as an `.apk` in this repository — it will be released via the **Google Play Store**.
+
+---
+
+## Compatible Operating Systems
+
+### PC (`UntouchDesk Host`)
+- **Linux (64-bit / x86_64)**
+  - Fedora, RHEL, Rocky Linux, AlmaLinux, openSUSE (`.rpm`)
+  - Ubuntu 22.04+, Debian 12+, Linux Mint, Pop!_OS (`.deb`)
+  - Arch Linux, Manjaro, EndeavourOS, NixOS, and other 64-bit Linux distributions (`.AppImage`)
+  - Works on both **Wayland** and **X11** desktop sessions.
+- **Windows (64-bit / x64)**
+  - Windows 10 (64-bit)
+  - Windows 11 (64-bit)
+
+### Mobile (`UntouchDesk`)
+- **Android 7.0 (Nougat)** or newer.
+- Adapts across Android smartphones and tablets of all screen sizes.
+
+---
+
+## Minimum Requirements
+
+### PC Host
+| Component | Minimum | Recommended |
+| :--- | :--- | :--- |
+| **Architecture** | 64-bit (x86_64) | 64-bit (x86_64) |
+| **CPU** | Dual-core 64-bit | Quad-core or higher |
+| **RAM** | 4 GB | 8 GB or more |
+| **Storage** | 150 MB free space | 500 MB free space |
+| **Network** | Local WiFi / LAN or Internet | 5 GHz WiFi / wired LAN for lowest latency |
+
+> Required system components are handled automatically during installation (or on first launch for `.AppImage`).
+
+### Android Phone / Tablet
+| Component | Minimum | Recommended |
+| :--- | :--- | :--- |
+| **OS** | Android 7.0 | Android 10+ |
+| **RAM** | 2 GB | 4 GB or more |
+| **Storage** | 120 MB free space | 250 MB free space |
+| **Camera** | Required for initial QR pairing | Rear camera with autofocus |
+| **Network** | WiFi / 4G / 5G | 5 GHz WiFi or stable 4G+/5G |
+
+---
+
+## Installation
+
+### 1. Fedora / RHEL / openSUSE (`.rpm`)
+```bash
+sudo dnf install ./UntouchDesk-Host-<version>-x86_64.rpm
+```
+*(On openSUSE: `sudo zypper install ./UntouchDesk-Host-<version>-x86_64.rpm`)*  
+All required system components are installed automatically when prompted for permission.
+
+### 2. Ubuntu / Debian / Linux Mint / Pop!_OS (`.deb`)
+```bash
+sudo apt install ./UntouchDesk-Host-<version>-x86_64.deb
+```
+Installing with `apt` (or double-clicking via your Software Center) automatically sets up everything needed.
+
+### 3. Other Linux Distros (`.AppImage`)
+```bash
+chmod +x UntouchDesk-Host-<version>-x86_64.AppImage
+./UntouchDesk-Host-<version>-x86_64.AppImage
+```
+> On first launch, the `.AppImage` automatically checks your PC and offers a one-click setup prompt if any required system component is missing (just enter your system password when asked).  
+> If your distro has trouble launching AppImages directly, try adding `--appimage-extract-and-run`.
+
+### 4. Windows 10 / 11 (`.exe`)
+1. Download `UntouchDesk-Host-<version>-Setup-x64.exe` from the Releases page.
+2. Run the installer and approve the Administrator prompt.
+3. Wait for setup to automatically install everything needed.
+4. Optionally create a Desktop shortcut, then open **UntouchDesk Host** from the Start Menu.
+
+---
+
+## Quick Start
+
+1. Open **UntouchDesk Host** on your PC.
+2. Choose your connection mode: **LAN WiFi** (default — fastest, works without internet when on the same WiFi), **Internet**, or **Tailscale**.
+3. Click **Start Server** — on Linux, approve the screen-sharing & remote control permission dialog the first time it appears.
+4. A **QR code** appears on the right side of the window.
+5. Open **UntouchDesk** on your Android phone and scan the QR code.
+6. Once connected, the host window automatically minimizes and your PC screen appears on your phone.
+
+### Using Tailscale Mode (Optional — Recommended if Internet Mode Feels Slow)
+If your regular internet or mobile network feels sluggish, **Tailscale** mode offers a fast, private connection similar to LAN even across different networks:
+1. Install **Tailscale** on both your **PC** (Linux or Windows) and your **Android phone** (from Google Play Store).
+2. Sign in to the **same Tailscale account** on both devices and turn Tailscale **ON**.
+3. Open **UntouchDesk Host** on your PC and select **Tailscale** under connection mode.
+4. Click **Start Server**, then scan the QR code (or reconnect if already paired).
+
+### Android Touch Gestures
+- **1-Finger Drag**: Moves the cursor directly under your finger (works at all zoom levels `1x`–`5x`).
+- **Quick Tap**: Left-click.
+- **Double-Tap**: Double-click.
+- **Hold (~0.4s) & Drag**: Drag-and-drop.
+- **2-Finger Pinch / Drag**: Zoom in/out (`1x`–`5x`) and pan.
+- **2-Finger Tap**: Right-click.
+
+---
+
+## Security & Privacy
+
+- **End-to-End Protected**: Pairing and remote sessions are encrypted end-to-end between your phone and PC.
+- **Trusted Devices Only**: Only devices that have completed your one-time QR pairing can connect to your PC.
+- **Local Pairing Data**: Trusted device settings are stored locally on your own devices.
+
+---
+
+## Troubleshooting
+
+- **Black screen or permission denied on Linux**
+  Approve the system *Remote Desktop / Screen Sharing* permission dialog on first launch. Once granted, your choice is remembered automatically.
+- **Internet mode cannot connect on certain mobile networks**
+  Some mobile carriers restrict certain connections. Try switching to **LAN WiFi** when both devices share the same WiFi, or enable **Private DNS** in your Android Settings (e.g., `1dot1dot1dot1.cloudflare-dns.com`).
+- **AppImage does not open**
+  Make sure it has execute permission (`chmod +x UntouchDesk-Host-*.AppImage`), or launch it with:
+  ```bash
+  ./UntouchDesk-Host-<version>-x86_64.AppImage --appimage-extract-and-run
+  ```
+- **Windows SmartScreen warning**
+  Early builds may show a SmartScreen prompt. Click **More info → Run anyway** only if downloaded directly from this repository's official Releases page.
+
+---
+
+<p align="center">
+  Built by <strong>Bagus Anugrah</strong> &bull;
+  <a href="https://github.com/bagusanugrah/UntouchDesk/releases">Releases</a>
+</p>
