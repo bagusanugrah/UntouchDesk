@@ -31,11 +31,12 @@
 - **Pairing QR Sekali Saja**: Cukup scan sekali, dan HP serta PC tetap saling mengenali sebagai perangkat tepercaya tanpa perlu scan ulang saat pindah jaringan.
 - **Tiga Mode Koneksi (LAN WiFi, Internet & Tailscale)**: Mengutamakan **LAN WiFi** yang cepat dan bisa dipakai tanpa kuota internet saat satu jaringan, mendukung mode **Internet** saat berada di luar jaringan yang sama, serta menyediakan mode **Tailscale** opsional untuk koneksi jauh yang lebih lancar saat jaringan internet biasa terasa lambat.
 - **Pindah Jaringan Mulus**: Saat PC atau HP ganti WiFi atau data seluler, koneksi tetap terjaga tanpa perlu pairing ulang.
-- **Kontrol Sentuh Presisi, Indikator Sentuhan & Zoom 1x–5x**: Sentuh area layar PC dan kursor langsung bergerak tepat di bawah jari di semua level zoom (`1x`–`5x`). Titik sentuhan kecil kontras ganda tetap jelas di background terang maupun gelap, dan sentuhan di area hitam di luar layar PC diabaikan otomatis.
-- **Keyboard Langsung (Real-Time)**: Tap ikon keyboard di dock untuk langsung mengetik ke PC — setiap huruf, Backspace, Enter, emoji, dan shortcut (`Ctrl`/`Alt`/`Shift`/`Win` + huruf) langsung berefek tanpa kotak teks perantara.
+- **Kontrol Sentuh Presisi, Indikator Sentuhan & Mode Zoom**: Sentuh area layar PC dan kursor langsung bergerak tepat di bawah jari di semua level zoom (`1x`–`5x`). Pilih tampilan **Pas** atau **Penuh** lengkap dengan **mini-map**, tekan lama & geser untuk menyorot teks seperti di HP, dan sentuhan di area hitam di luar layar otomatis diabaikan. Efek titik sentuhan juga bisa dinyalakan/dimatikan di Pengaturan.
+- **Keyboard Langsung, Shortcut Tahan & `PrtSc`**: Tap ikon keyboard di dock untuk langsung mengetik ke PC secara real-time — setiap huruf, Backspace, Enter, dan emoji langsung berefek. Tombol `Ctrl`, `Alt`, `Shift`, dan `Win` tetap tertahan sampai ditap lagi untuk memudahkan `Alt+Tab` dan shortcut kombinasi, ditambah tombol **`PrtSc`**.
+- **Kontrol Volume & Power PC**: Atur suara PC lewat **Slider Volume & Mute** langsung dari dock. Buka menu Power untuk **Layar PC Gelap (`0%`)**, **Normalin Brightness (`60%`)**, **Lock Screen**, **Sleep**, **Restart**, atau **Matikan PC** (dengan popup konfirmasi untuk Restart & Matikan PC).
 - **Scroll Pad Khusus**: Buka kotak **Scroll Pad** semi-transparan di tengah layar untuk scroll vertikal & horizontal dengan halus tanpa takut kepencet klik.
 - **Rotasi Otomatis & Dock Adaptif**: Memiringkan HP otomatis beralih antara Portrait dan Landscape layar penuh. Dock selalu tampil di Portrait dan otomatis sembunyi di Landscape (geser ke atas dari tepi bawah untuk memunculkannya), lengkap dengan tombol **Enter** jelas di kiri `Ctrl`, tombol **Klik Kanan**, serta ikon panah & backspace berukuran besar.
-- **Mini-map Saat Zoom**: Memudahkan navigasi area layar PC saat diperbesar.
+- **Tema & Bahasa**: Tema hitam-putih minimalis (**Sistem**, **Gelap**, **Terang**) serta pilihan bahasa **English (US)** (default) dan **Bahasa Indonesia** di PC maupun Android.
 - **Auto-Minimize**: Jendela `UntouchDesk Host` otomatis bersembunyi begitu HP berhasil terhubung.
 - **Ringan & Cepat**: Dirancang untuk kendali harian yang responsif dengan penggunaan resource minimal.
 
@@ -152,11 +153,13 @@ Kalau koneksi internet biasa atau jaringan seluler terasa kurang lancar, mode **
 - **1 Jari Geser (di dalam layar PC)**: Memindahkan kursor tepat di bawah jari di semua level zoom (`1x`–`5x`). Area hitam di luar layar PC diabaikan otomatis.
 - **Ketuk Cepat (Tap)**: Klik kiri.
 - **Ketuk Dua Kali (Double-Tap)**: Klik ganda (double-click).
-- **Tahan ~0,4 Detik lalu Geser**: Drag-and-drop.
-- **2 Jari Cubit / Geser**: Zoom in/out (`1x`–`5x`) dan pan layar.
+- **Tahan ~0,4 Detik lalu Geser**: Sorot teks otomatis (seperti di HP) atau drag-and-drop.
+- **2 Jari Cubit / Geser**: Zoom in/out (`1x`–`5x`) dan pan layar, atau pilih mode **Pas** / **Penuh** di bar zoom.
 - **2 Jari Ketuk / Tombol `Klik Kanan`**: Klik kanan.
+- **Tombol Volume (Dock)**: Tap ikon speaker untuk membuka slider volume `0–100%` beserta tombol bisukan/bunyikan.
 - **Scroll Pad (Dock)**: Memunculkan kotak semi-transparan di tengah layar khusus untuk scroll vertikal & horizontal tanpa memicu klik.
-- **Keyboard Langsung (Dock)**: Ketik langsung ke kolom aktif di PC secara real-time (mendukung Backspace, Enter, emoji, dan shortcut `Ctrl`/`Alt`/`Shift`/`Win`).
+- **Keyboard Langsung (Dock)**: Ketik langsung ke kolom aktif di PC secara real-time (mendukung Backspace, Enter, emoji, `PrtSc`, dan shortcut tahan `Ctrl`/`Alt`/`Shift`/`Win` — tap lagi untuk melepas).
+- **Menu Power (Pojok Kanan Atas)**: Layar PC gelap (`0%`), normalin brightness (`60%`), **Lock Screen**, **Sleep**, **Restart**, atau **Matikan PC**.
 - **Rotasi Otomatis & Dock**: Miringkan HP untuk otomatis pindah antara Portrait dan Landscape layar penuh. Di Landscape, dock otomatis sembunyi setelah 4 detik — geser ke atas dari tepi bawah untuk memunculkannya kembali.
 
 ---
@@ -164,6 +167,8 @@ Kalau koneksi internet biasa atau jaringan seluler terasa kurang lancar, mode **
 ## Keamanan & Privasi
 
 - **Terlindungi End-to-End**: Proses pairing dan sesi kendali dilindungi enkripsi end-to-end antara HP dan PC Anda.
+- **QR Pairing Terlindungi**: Kode QR hanya dapat dibaca oleh aplikasi **UntouchDesk** resmi di Android — aplikasi scanner biasa tidak bisa melihat isi detail koneksi Anda.
+- **Perlindungan Kamera**: Kamera PC tidak akan pernah digunakan sebagai pengganti jika berbagi layar terhenti setelah PC di-lock atau di-sleep.
 - **Hanya Perangkat Tepercaya**: Hanya perangkat yang sudah menyelesaikan pairing QR sekali yang dapat terhubung ke PC Anda.
 - **Data Pairing Tersimpan Lokal**: Informasi perangkat tepercaya disimpan secara lokal di masing-masing perangkat.
 
@@ -173,6 +178,8 @@ Kalau koneksi internet biasa atau jaringan seluler terasa kurang lancar, mode **
 
 - **Layar hitam atau izin ditolak di Linux**
   Setujui dialog izin *Remote Desktop / Screen Sharing* yang muncul saat pertama kali menjalankan aplikasi. Setelah disetujui, izin akan diingat otomatis.
+- **Koneksi terputus setelah Lock Screen atau Sleep**
+  Demi keamanan, sistem operasi menghentikan berbagi layar saat PC dikunci atau di-sleep. Jalankan ulang server di **UntouchDesk Host** setelah PC dibuka kembali. Jika ingin layar gelap tapi sesi tetap aktif, gunakan opsi **Layar PC Gelap (`0%`)** di menu Power.
 - **Mode Internet gagal terhubung di jaringan seluler tertentu**
   Beberapa operator seluler membatasi koneksi tertentu. Gunakan mode **LAN WiFi** saat HP dan PC berada di WiFi yang sama, atau aktifkan **Private DNS** di Pengaturan Android (misalnya `1dot1dot1dot1.cloudflare-dns.com`).
 - **AppImage tidak bisa dibuka**

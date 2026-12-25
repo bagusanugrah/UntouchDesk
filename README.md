@@ -31,11 +31,12 @@
 - **One-Time QR Pairing**: Pair once and your phone and PC stay connected as trusted devices. No need to re-scan when switching networks.
 - **Three Connection Modes (LAN WiFi, Internet & Tailscale)**: Prioritizes fast local **LAN WiFi** (works even without internet data) when on the same network, supports **Internet** mode when you are away, and includes an optional **Tailscale** mode for smoother direct connections when regular mobile/internet networks feel slow.
 - **Seamless Network Switching**: Switching WiFi or mobile data keeps your connection alive without needing to pair again.
-- **Responsive Touch Control, Precision Dot & 1x–5x Zoom**: Touch the PC screen area and the cursor moves right under your finger at every zoom level (`1x`–`5x`). A small dual-contrast touch ring stays visible on both light and dark backgrounds, while touches in the black margins outside the PC screen are safely ignored.
-- **Live Direct Keyboard**: Tap the keyboard icon in the dock to type straight into your PC in real time — every letter, Backspace, Enter, emoji, and modifier shortcut (`Ctrl`/`Alt`/`Shift`/`Win` + key) applies instantly with no separate text box.
+- **Responsive Touch Control, Precision Dot & Zoom Modes**: Touch the PC screen area and the cursor moves right under your finger at every zoom level (`1x`–`5x`). Switch between **Fit** and **Fill** views with a handy zoom **mini-map**, long-press & drag to select text just like on a phone, and safely ignore accidental touches in the black margins. The touch indicator ring can also be toggled on or off in Settings.
+- **Live Direct Keyboard, Sticky Shortcuts & `PrtSc`**: Tap the keyboard icon in the dock to type straight into your PC in real time — every letter, Backspace, Enter, and emoji applies instantly. Modifier keys (`Ctrl`, `Alt`, `Shift`, `Win`) stay held until you tap them off for smooth `Alt+Tab` switching and multi-key shortcuts, plus a dedicated **`PrtSc`** button.
+- **PC Volume & Power Controls**: Adjust your PC's sound with a live **Volume Slider & Mute** button right in the dock. Open the Power menu to **Dim PC Screen (`0%`)**, **Restore Brightness (`60%`)**, **Lock Screen**, **Sleep**, **Restart**, or **Shut Down** your PC (with confirmation dialogs for Restart and Shut Down).
 - **Dedicated Scroll Pad**: Open the translucent **Scroll Pad** in the center of the screen for smooth vertical and horizontal scrolling without accidental clicks or cursor jumps.
 - **Auto-Rotation & Adaptive Dock**: Tilting your phone automatically switches between Portrait and full-screen Landscape. The dock stays pinned in Portrait and auto-hides in Landscape (swipe up from the bottom edge to bring it back), featuring a prominent **Enter** button next to `Ctrl`, a **Right-Click** button, and large arrow & backspace icons.
-- **Zoom Mini-map**: Makes navigating zoomed-in areas of your PC screen effortless.
+- **Themes & Languages**: Clean monochrome **System**, **Dark**, and **Light** themes with **English (US)** (default) and **Bahasa Indonesia** support on both PC and Android.
 - **Auto-Minimize**: The `UntouchDesk Host` window automatically hides once your phone connects.
 - **Fast & Lightweight**: Designed for smooth, low-latency everyday control with minimal resource usage.
 
@@ -152,11 +153,13 @@ If your regular internet or mobile network feels sluggish, **Tailscale** mode of
 - **1-Finger Drag (inside PC screen)**: Moves the cursor directly under your finger at all zoom levels (`1x`–`5x`). Black areas outside the PC screen are safely ignored.
 - **Quick Tap**: Left-click.
 - **Double-Tap**: Double-click.
-- **Hold (~0.4s) & Drag**: Drag-and-drop.
-- **2-Finger Pinch / Drag**: Zoom in/out (`1x`–`5x`) and pan.
+- **Hold (~0.4s) & Drag**: Select text (highlights immediately) or drag-and-drop.
+- **2-Finger Pinch / Drag**: Zoom in/out (`1x`–`5x`) and pan, or toggle **Fit** / **Fill** from the zoom bar.
 - **2-Finger Tap / `Right-Click` Button**: Right-click.
+- **Volume Button (Dock)**: Tap the speaker icon to open a live `0–100%` volume slider with one-tap mute/unmute.
 - **Scroll Pad (Dock)**: Opens a semi-transparent centered box strictly for smooth vertical & horizontal scrolling (no clicks).
-- **Direct Keyboard (Dock)**: Type straight into any active field on your PC in real time (supports Backspace, Enter, emoji, and `Ctrl`/`Alt`/`Shift`/`Win` shortcuts).
+- **Direct Keyboard (Dock)**: Type straight into any active field on your PC in real time (supports Backspace, Enter, emoji, `PrtSc`, and sticky `Ctrl`/`Alt`/`Shift`/`Win` shortcuts — tap a modifier again to release it).
+- **Power Menu (Top-Right)**: Dim PC screen (`0%`), restore brightness (`60%`), **Lock Screen**, **Sleep**, **Restart**, or **Shut Down** your PC.
 - **Auto-Rotate & Dock**: Tilt your phone to switch automatically between Portrait and full-screen Landscape. In Landscape, the dock auto-hides after 4 seconds — swipe up from the bottom edge to bring it back.
 
 ---
@@ -164,6 +167,8 @@ If your regular internet or mobile network feels sluggish, **Tailscale** mode of
 ## Security & Privacy
 
 - **End-to-End Protected**: Pairing and remote sessions are encrypted end-to-end between your phone and PC.
+- **Protected Pairing QR**: QR codes can only be read by the official **UntouchDesk** Android app — standard QR scanners cannot view your connection details.
+- **Camera Safety Guard**: Your PC's camera is never used as a fallback if screen sharing stops after locking or sleeping your PC.
 - **Trusted Devices Only**: Only devices that have completed your one-time QR pairing can connect to your PC.
 - **Local Pairing Data**: Trusted device settings are stored locally on your own devices.
 
@@ -173,6 +178,8 @@ If your regular internet or mobile network feels sluggish, **Tailscale** mode of
 
 - **Black screen or permission denied on Linux**
   Approve the system *Remote Desktop / Screen Sharing* permission dialog on first launch. Once granted, your choice is remembered automatically.
+- **Session stops after Lock Screen or Sleep**
+  For security, desktop environments pause screen sharing when your PC is locked or asleep. Restart **UntouchDesk Host** after waking/unlocking to resume. If you want a dark screen while keeping your session active, use **Dim PC Screen (`0%`)** in the Power menu instead.
 - **Internet mode cannot connect on certain mobile networks**
   Some mobile carriers restrict certain connections. Try switching to **LAN WiFi** when both devices share the same WiFi, or enable **Private DNS** in your Android Settings (e.g., `1dot1dot1dot1.cloudflare-dns.com`).
 - **AppImage does not open**
