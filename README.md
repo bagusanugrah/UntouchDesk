@@ -14,10 +14,14 @@
 
 <p align="center">
   <a href="https://github.com/bagusanugrah/UntouchDesk/releases/latest">
-    <img src="https://img.shields.io/badge/Releases-Download%20Installer-000000?style=for-the-badge&logo=github" alt="Download Installer" />
+    <img src="https://img.shields.io/badge/Download%20for%20PC-v1.0.23-000000?style=for-the-badge&logo=github" alt="Download for PC" />
   </a>
-  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20Android-1A1A1A?style=for-the-badge" alt="Platform" />
-  <img src="https://img.shields.io/badge/Connection-LAN%20%26%20Internet-1A1A1A?style=for-the-badge" alt="Connection" />
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android-1A1A1A?style=for-the-badge" alt="Platform" />
+  <img src="https://img.shields.io/badge/Connection-LAN%20%7C%20Internet%20%7C%20Tailscale-1A1A1A?style=for-the-badge" alt="Connection" />
+</p>
+
+<p align="center">
+  <sub>New to GitHub? Click <strong>Download for PC</strong> above, scroll to <strong>Assets</strong>, and pick the installer for your PC (<code>.exe</code> for Windows, <code>.deb</code> for Ubuntu/Mint, <code>.rpm</code> for Fedora, or <code>.AppImage</code> for other Linux).</sub>
 </p>
 
 ---
@@ -37,6 +41,8 @@
 - **Dedicated Scroll Pad**: Open the translucent **Scroll Pad** in the center of the screen for smooth vertical and horizontal scrolling without accidental clicks or cursor jumps.
 - **Auto-Rotation & Adaptive Dock**: Tilting your phone automatically switches between Portrait and full-screen Landscape. The dock stays pinned in Portrait and auto-hides in Landscape (swipe up from the bottom edge to bring it back), featuring a prominent **Enter** button next to `Ctrl`, a **Right-Click** button, and large arrow & backspace icons.
 - **Themes & Languages**: Clean monochrome **System**, **Dark**, and **Light** themes with **English (US)** (default) and **Bahasa Indonesia** support on both PC and Android.
+- **Video Quality Presets & Automatic GPU Boost**: Choose **Saver**, **Balanced**, **Sharp**, or **Custom** quality presets right inside `UntouchDesk Host` (saved automatically). Automatically prioritizes your PC's GPU (**NVIDIA**, **AMD**, or **Intel**) for smoother performance with safe fallback when unavailable.
+- **Smooth Loading Screen**: Shows a clean loading indicator while connecting so you always know when your PC screen is preparing to appear.
 - **Auto-Minimize**: The `UntouchDesk Host` window automatically hides once your phone connects.
 - **Fast & Lightweight**: Designed for smooth, low-latency everyday control with minimal resource usage.
 
@@ -44,14 +50,20 @@
 
 ## Download PC Installers (`UntouchDesk Host`)
 
-All official installers are available on the **[GitHub Releases](https://github.com/bagusanugrah/UntouchDesk/releases)** page.
+<p>
+  <a href="https://github.com/bagusanugrah/UntouchDesk/releases/latest">
+    <img src="https://img.shields.io/badge/Download%20for%20PC-Latest%20Release%20(v1.0.23)-000000?style=for-the-badge&logo=github" alt="Download for PC" />
+  </a>
+</p>
 
-| OS / Distribution | Format | File Name |
+All official installers are available on the **[Releases page](https://github.com/bagusanugrah/UntouchDesk/releases/latest)** — or click directly for your PC below:
+
+| OS / Distribution | Format | Direct Download (`v1.0.23`) |
 | :--- | :--- | :--- |
-| **Fedora, RHEL, Rocky, AlmaLinux, openSUSE** | `.rpm` | `UntouchDesk-Host-<version>-x86_64.rpm` |
-| **Ubuntu, Debian, Linux Mint, Pop!_OS** | `.deb` | `UntouchDesk-Host-<version>-x86_64.deb` |
-| **Arch, Manjaro, EndeavourOS, NixOS, other Linux** | `.AppImage` | `UntouchDesk-Host-<version>-x86_64.AppImage` |
-| **Windows 10 / 11 (64-bit)** | `.exe` | `UntouchDesk-Host-<version>-Setup-x64.exe` |
+| **Windows 10 / 11 (64-bit)** | `.exe` | [Download for Windows](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-Setup-x64.exe) |
+| **Fedora, RHEL, Rocky, AlmaLinux, openSUSE** | `.rpm` | [Download `.rpm`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-x86_64.rpm) |
+| **Ubuntu, Debian, Linux Mint, Pop!_OS** | `.deb` | [Download `.deb`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-x86_64.deb) |
+| **Arch, Manjaro, EndeavourOS, NixOS, other Linux** | `.AppImage` | [Download `.AppImage`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-x86_64.AppImage) |
 
 > **Android App:** Not distributed as an `.apk` in this repository — it will be released via the **Google Play Store**.
 

@@ -14,10 +14,14 @@
 
 <p align="center">
   <a href="https://github.com/bagusanugrah/UntouchDesk/releases/latest">
-    <img src="https://img.shields.io/badge/Releases-Download%20Installer-000000?style=for-the-badge&logo=github" alt="Download Installer" />
+    <img src="https://img.shields.io/badge/Download%20for%20PC-v1.0.23-000000?style=for-the-badge&logo=github" alt="Download for PC" />
   </a>
-  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20Android-1A1A1A?style=for-the-badge" alt="Platform" />
-  <img src="https://img.shields.io/badge/Connection-LAN%20%26%20Internet-1A1A1A?style=for-the-badge" alt="Connection" />
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android-1A1A1A?style=for-the-badge" alt="Platform" />
+  <img src="https://img.shields.io/badge/Koneksi-LAN%20%7C%20Internet%20%7C%20Tailscale-1A1A1A?style=for-the-badge" alt="Connection" />
+</p>
+
+<p align="center">
+  <sub>Baru pertama kali buka GitHub? Klik tombol <strong>Download for PC</strong> di atas, gulir ke bagian <strong>Assets</strong>, lalu pilih installer sesuai PC kamu (<code>.exe</code> untuk Windows, <code>.deb</code> untuk Ubuntu/Mint, <code>.rpm</code> untuk Fedora, atau <code>.AppImage</code> untuk Linux lainnya).</sub>
 </p>
 
 ---
@@ -37,6 +41,8 @@
 - **Scroll Pad Khusus**: Buka kotak **Scroll Pad** semi-transparan di tengah layar untuk scroll vertikal & horizontal dengan halus tanpa takut kepencet klik.
 - **Rotasi Otomatis & Dock Adaptif**: Memiringkan HP otomatis beralih antara Portrait dan Landscape layar penuh. Dock selalu tampil di Portrait dan otomatis sembunyi di Landscape (geser ke atas dari tepi bawah untuk memunculkannya), lengkap dengan tombol **Enter** jelas di kiri `Ctrl`, tombol **Klik Kanan**, serta ikon panah & backspace berukuran besar.
 - **Tema & Bahasa**: Tema hitam-putih minimalis (**Sistem**, **Gelap**, **Terang**) serta pilihan bahasa **English (US)** (default) dan **Bahasa Indonesia** di PC maupun Android.
+- **Preset Kualitas Gambar & Akselerasi GPU Otomatis**: Pilih preset **Hemat**, **Seimbang**, **Tajam**, atau **Kustom** langsung di `UntouchDesk Host` (tersimpan otomatis). Otomatis memprioritaskan GPU (**NVIDIA**, **AMD**, atau **Intel**) agar lebih ringan dengan fallback aman jika belum tersedia.
+- **Indikator Loading Halus**: Menampilkan animasi loading saat menghubungkan supaya jelas ketika layar PC sedang dimuat.
 - **Auto-Minimize**: Jendela `UntouchDesk Host` otomatis bersembunyi begitu HP berhasil terhubung.
 - **Ringan & Cepat**: Dirancang untuk kendali harian yang responsif dengan penggunaan resource minimal.
 
@@ -44,14 +50,20 @@
 
 ## Unduh Installer PC (`UntouchDesk Host`)
 
-Semua paket installer resmi tersedia di halaman **[GitHub Releases](https://github.com/bagusanugrah/UntouchDesk/releases)**.
+<p>
+  <a href="https://github.com/bagusanugrah/UntouchDesk/releases/latest">
+    <img src="https://img.shields.io/badge/Download%20for%20PC-Rilis%20Terbaru%20(v1.0.23)-000000?style=for-the-badge&logo=github" alt="Download for PC" />
+  </a>
+</p>
 
-| Sistem Operasi / Distro | Format File | Nama File |
+Semua paket installer resmi tersedia di halaman **[Releases](https://github.com/bagusanugrah/UntouchDesk/releases/latest)** — atau klik langsung sesuai PC kamu di bawah:
+
+| Sistem Operasi / Distro | Format File | Unduh Langsung (`v1.0.23`) |
 | :--- | :--- | :--- |
-| **Fedora, RHEL, Rocky, AlmaLinux, openSUSE** | `.rpm` | `UntouchDesk-Host-<versi>-x86_64.rpm` |
-| **Ubuntu, Debian, Linux Mint, Pop!_OS** | `.deb` | `UntouchDesk-Host-<versi>-x86_64.deb` |
-| **Arch, Manjaro, EndeavourOS, NixOS, Linux lainnya** | `.AppImage` | `UntouchDesk-Host-<versi>-x86_64.AppImage` |
-| **Windows 10 / 11 (64-bit)** | `.exe` | `UntouchDesk-Host-<versi>-Setup-x64.exe` |
+| **Windows 10 / 11 (64-bit)** | `.exe` | [Download untuk Windows](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-Setup-x64.exe) |
+| **Fedora, RHEL, Rocky, AlmaLinux, openSUSE** | `.rpm` | [Download `.rpm`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-x86_64.rpm) |
+| **Ubuntu, Debian, Linux Mint, Pop!_OS** | `.deb` | [Download `.deb`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-x86_64.deb) |
+| **Arch, Manjaro, EndeavourOS, NixOS, Linux lainnya** | `.AppImage` | [Download `.AppImage`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-x86_64.AppImage) |
 
 > **Aplikasi Android:** Tidak disediakan dalam bentuk `.apk` di repositori ini karena akan dirilis melalui **Google Play Store**.
 
