@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/bagusanugrah/UntouchDesk/releases/latest">
-    <img src="https://img.shields.io/badge/Download%20for%20PC-v1.0.23-000000?style=for-the-badge&logo=github" alt="Download for PC" />
+    <img src="https://img.shields.io/badge/Download%20for%20PC-v1.0.24-000000?style=for-the-badge&logo=github" alt="Download for PC" />
   </a>
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android-1A1A1A?style=for-the-badge" alt="Platform" />
   <img src="https://img.shields.io/badge/Koneksi-LAN%20%7C%20Internet%20%7C%20Tailscale-1A1A1A?style=for-the-badge" alt="Connection" />
@@ -52,18 +52,18 @@
 
 <p>
   <a href="https://github.com/bagusanugrah/UntouchDesk/releases/latest">
-    <img src="https://img.shields.io/badge/Download%20for%20PC-Rilis%20Terbaru%20(v1.0.23)-000000?style=for-the-badge&logo=github" alt="Download for PC" />
+    <img src="https://img.shields.io/badge/Download%20for%20PC-Rilis%20Terbaru%20(v1.0.24)-000000?style=for-the-badge&logo=github" alt="Download for PC" />
   </a>
 </p>
 
 Semua paket installer resmi tersedia di halaman **[Releases](https://github.com/bagusanugrah/UntouchDesk/releases/latest)** — atau klik langsung sesuai PC kamu di bawah:
 
-| Sistem Operasi / Distro | Format File | Unduh Langsung (`v1.0.23`) |
+| Sistem Operasi / Distro | Format File | Unduh Langsung (`v1.0.24`) |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64-bit)** | `.exe` | [Download untuk Windows](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-Setup-x64.exe) |
-| **Fedora, RHEL, Rocky, AlmaLinux, openSUSE** | `.rpm` | [Download `.rpm`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-x86_64.rpm) |
-| **Ubuntu, Debian, Linux Mint, Pop!_OS** | `.deb` | [Download `.deb`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-x86_64.deb) |
-| **Arch, Manjaro, EndeavourOS, NixOS, Linux lainnya** | `.AppImage` | [Download `.AppImage`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.23/UntouchDesk-Host-1.0.23-x86_64.AppImage) |
+| **Windows 10 / 11 (64-bit)** | `.exe` | [Download untuk Windows](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.24/UntouchDesk-Host-1.0.24-Setup-x64.exe) |
+| **Fedora, RHEL, Rocky, AlmaLinux, openSUSE** | `.rpm` | [Download `.rpm`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.24/UntouchDesk-Host-1.0.24-x86_64.rpm) |
+| **Ubuntu, Debian, Linux Mint, Pop!_OS** | `.deb` | [Download `.deb`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.24/UntouchDesk-Host-1.0.24-x86_64.deb) |
+| **Arch, Manjaro, EndeavourOS, NixOS, Linux lainnya** | `.AppImage` | [Download `.AppImage`](https://github.com/bagusanugrah/UntouchDesk/releases/download/v1.0.24/UntouchDesk-Host-1.0.24-x86_64.AppImage) |
 
 > **Aplikasi Android:** Tidak disediakan dalam bentuk `.apk` di repositori ini karena akan dirilis melalui **Google Play Store**.
 
