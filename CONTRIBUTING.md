@@ -103,7 +103,23 @@ flutter test
 flutter build apk --release
 ```
 
-### 5. Building PC Installers (Optional)
+### 5. Diagnostic Logs (`.applog`) for Forks
+
+The original developer's private decryption key is intentionally excluded from this repository. If you fork UntouchDesk and want to decrypt `.applog` diagnostic exports with your own key pair:
+
+```bash
+cd tools/applog-reader
+cargo build --release
+./target/release/applog-decrypt keygen
+```
+
+This prints a `PRIVATE_KEY_PATH` (saved locally, keep it secret!) and a `PUBLIC_KEY`. Replace `_developerPublicKeyB64` in `host-desktop-flutter/lib/services/applog_crypto.dart` with your own `PUBLIC_KEY`, then decrypt logs via:
+
+```bash
+./target/release/applog-decrypt decrypt <file.applog> [private_key_path]
+```
+
+### 6. Building PC Installers (Optional)
 
 - **`.deb` & `.AppImage` (Ubuntu 24.04+):** `bash packaging/linux/build-deb.sh <version>` and `bash packaging/linux/build-appimage.sh <version>`
 - **`.rpm` (Fedora):** `rpmbuild -bb --define "pkg_version <version>" packaging/linux/untouchdesk.spec` (see `.github/workflows/release.yml` for the exact source staging steps)
