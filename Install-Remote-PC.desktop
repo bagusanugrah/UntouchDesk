@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Install UntouchDesk Host
+Comment=Pasang UntouchDesk Host & dependency secara otomatis (GUI, tanpa terminal)
+Exec=/home/bagusanugrah/Documents/remote-pc/installer/install-linux.sh
+Path=/home/bagusanugrah/Documents/remote-pc
+Icon=system-software-install
+Terminal=false
+Type=Application
+Categories=System;Utility;

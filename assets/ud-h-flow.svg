@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- UntouchDesk "UD" — Variant H: Single-Stroke Chair-to-Desk (Evolution of C — Iconic Continuous Flow!) -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#000000"/>
+
+  <!-- Continuous architectural ribbon:
+       Left tall bar (chair backrest) -> rounded seat (U) -> center desk leg/spine -> arched desk canopy (D)! -->
+  <path d="M 212 228
+           L 212 536
+           A 146 146 0 0 0 504 536
+           L 504 300
+           Q 504 260 544 260
+           L 596 260
+           C 750 260 828 360 828 494
+           C 828 628 750 728 596 728
+           L 556 728"
+        fill="none" stroke="#FFFFFF" stroke-width="90" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- Sleek horizontal desk-surface bar right inside D -->
+  <line x1="506" y1="494" x2="778" y2="494" stroke="#FFFFFF" stroke-width="56" stroke-linecap="round"/>
+
+  <!-- Clean floor line with even breathing room below BOTH chair & desk -->
+  <line x1="172" y1="818" x2="852" y2="818" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round"/>
+</svg>

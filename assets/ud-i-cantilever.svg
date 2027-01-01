@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- UntouchDesk "UD" — Variant I: Ultra-Clean Geometric Chair (U) + Desk (D) -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#000000"/>
+
+  <!-- LEFT (U) = Sleek Minimalist Empty Chair (tall backrest + crisp horizontal seat + clean vertical front) -->
+  <path d="M 206 254
+           L 302 254
+           L 302 560
+           Q 302 622 364 622
+           L 402 622
+           Q 406 622 406 618
+           L 406 516
+           Q 406 476 446 476
+           L 454 476
+           Q 494 476 494 516
+           L 494 716
+           L 354 716
+           Q 206 716 206 568
+           Z"
+        fill="#FFFFFF"/>
+
+  <!-- RIGHT (D) = Crisp Geometric Desk (straight vertical spine + smooth bold D arch + horizontal tabletop!) -->
+  <path d="M 556 254
+           L 638 254
+           C 786 254 854 358 854 485
+           C 854 612 786 716 638 716
+           L 556 716
+           Z
+           M 652 350
+           L 652 620
+           C 724 616 750 562 750 485
+           C 750 408 724 354 652 350
+           Z"
+        fill="#FFFFFF" fill-rule="evenodd"/>
+
+  <!-- Clean flat tabletop notch inside D (reads as desk surface while keeping D razor unmistakable!) -->
+  <rect x="646" y="466" width="122" height="44" fill="#FFFFFF"/>
+
+  <!-- Minimal floating cursor dot hovering untouched above the empty chair -->
+  <circle cx="450" cy="368" r="40" fill="#FFFFFF"/>
+</svg>

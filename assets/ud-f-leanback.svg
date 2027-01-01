@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- UntouchDesk "UD" — Variant F: Lean-Back Person (U) + Detached Monitor (D) -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#000000"/>
+
+  <!-- Left: U leaning back (-12°) with subtle head dot = relaxed person hands-off / rebahan! -->
+  <g transform="translate(360, 520) rotate(-14) translate(-360, -520)">
+    <circle cx="362" cy="306" r="58" fill="#FFFFFF"/>
+    <path d="M 216 320
+             L 216 530
+             C 216 632 280 698 362 698
+             C 444 698 508 632 508 530
+             L 508 320"
+          fill="none" stroke="#FFFFFF" stroke-width="76" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right: Bold detached upright D = Desktop screen / monitor stand (clean vertical gap = zero touch!) -->
+  <path d="M 604 282
+           L 672 282
+           C 818 282 886 384 886 520
+           C 886 656 818 758 672 758
+           L 604 758
+           Z
+           M 688 378
+           L 688 662
+           C 760 662 790 606 790 520
+           C 790 434 760 378 688 378
+           Z"
+        fill="#FFFFFF" fill-rule="evenodd"/>
+</svg>

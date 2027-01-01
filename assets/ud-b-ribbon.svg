@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- UntouchDesk "UD" Monogram — Variant B: Brutalist Geometric Split -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#000000"/>
+
+  <!-- Bold slanted monoline U + D constructed on one diagonal Swiss grid -->
+  <g transform="translate(512, 512) skewX(-8) translate(-512, -512)">
+    <!-- Left U -->
+    <path d="M 186 280 L 306 280 L 306 566 C 306 626 340 658 394 658 C 448 658 482 626 482 566 L 482 280 L 602 280 L 602 568 C 602 698 520 772 394 772 C 268 772 186 698 186 568 Z"
+          fill="#FFFFFF"/>
+
+    <!-- Detached Floating Right D Bowl (shares the right edge of U as an invisible spine!) -->
+    <path d="M 656 280 L 680 280 C 818 280 886 382 886 526 C 886 670 818 772 680 772 L 656 772 L 656 654 L 672 654 C 736 654 764 606 764 526 C 764 446 736 398 672 398 L 656 398 Z"
+          fill="#FFFFFF"/>
+  </g>
+</svg>

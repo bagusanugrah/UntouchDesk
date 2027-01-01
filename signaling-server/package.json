@@ -1,0 +1,14 @@
+{
+  "name": "remote-pc-signaling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight WebSocket signaling relay for UntouchDesk (local dev + Cloudflare Workers)",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev:worker": "npx wrangler dev"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

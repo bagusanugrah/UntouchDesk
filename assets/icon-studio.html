@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UntouchDesk — UD Icon Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-neutral-950 text-white min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-6 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">UntouchDesk — Icon Studio (UD)</h1>
+        <p class="text-sm text-neutral-400 mt-1">
+          Kandidat A, B, C (tetap utuh) + evolusi baru G, H, I bertema <b>Kursi (U) &amp; Meja Kerja (D)</b>. Bebas edit warna/kode langsung di HTML/SVG ini, lalu unduh PNG 1024px.
+        </p>
+      </div>
+      <button id="themeBtn"
+        class="px-4 py-2 rounded-xl border border-neutral-700 text-sm font-medium hover:bg-neutral-900 transition">
+        Invert Hitam / Putih
+      </button>
+    </div>
+
+    <div id="grid" class="grid md:grid-cols-3 gap-6">
+      <!-- Variant A -->
+      <div class="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 flex flex-col gap-4">
+        <div class="aspect-square rounded-[22%] overflow-hidden border border-neutral-800 shadow-2xl icon-box">
+          <svg id="svg-a" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="w-full h-full">
+            <rect class="bg" x="0" y="0" width="1024" height="1024" fill="#000000"/>
+            <path class="fg" d="M 196 292 L 316 292 L 316 558 C 316 626 364 662 426 662 C 470 662 504 644 522 608 L 522 728 C 488 756 446 772 396 772 C 266 772 196 688 196 560 Z" fill="#FFFFFF"/>
+            <path class="fg" d="M 556 266 L 642 266 C 788 266 870 368 870 512 C 870 656 788 758 642 758 L 556 758 Z M 664 374 L 664 650 C 728 646 754 596 754 512 C 754 428 728 378 664 374 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+            <line class="bg-stroke" x1="510" y1="220" x2="554" y2="804" stroke="#000000" stroke-width="28"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-base">A — Interlock Cut</h2>
+          <p class="text-xs text-neutral-400 mt-1">Potongan diagonal tipis memisahkan U dan D tanpa saling menyentuh.</p>
+        </div>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-12 h-12 rounded-full overflow-hidden border border-neutral-700 shrink-0 clone-a"></div>
+          <div class="w-10 h-10 rounded-lg overflow-hidden border border-neutral-700 shrink-0 clone-a"></div>
+          <button onclick="downloadPng('svg-a', 'untouchdesk-ud-a.png')"
+            class="ml-auto px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold hover:bg-neutral-200 transition">
+            Download PNG
+          </button>
+        </div>
+      </div>
+
+      <!-- Variant B -->
+      <div class="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 flex flex-col gap-4">
+        <div class="aspect-square rounded-[22%] overflow-hidden border border-neutral-800 shadow-2xl icon-box">
+          <svg id="svg-b" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="w-full h-full">
+            <rect class="bg" x="0" y="0" width="1024" height="1024" fill="#000000"/>
+            <g transform="translate(512, 512) skewX(-8) translate(-512, -512)">
+              <path class="fg" d="M 186 280 L 306 280 L 306 566 C 306 626 340 658 394 658 C 448 658 482 626 482 566 L 482 280 L 602 280 L 602 568 C 602 698 520 772 394 772 C 268 772 186 698 186 568 Z" fill="#FFFFFF"/>
+              <path class="fg" d="M 656 280 L 680 280 C 818 280 886 382 886 526 C 886 670 818 772 680 772 L 656 772 L 656 654 L 672 654 C 736 654 764 606 764 526 C 764 446 736 398 672 398 L 656 398 Z" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-base">B — Slanted Void</h2>
+          <p class="text-xs text-neutral-400 mt-1">U tegas miring dengan mangkuk D melayang memakai sisi kanan U sebagai tulang tak kasatmata.</p>
+        </div>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-12 h-12 rounded-full overflow-hidden border border-neutral-700 shrink-0 clone-b"></div>
+          <div class="w-10 h-10 rounded-lg overflow-hidden border border-neutral-700 shrink-0 clone-b"></div>
+          <button onclick="downloadPng('svg-b', 'untouchdesk-ud-b.png')"
+            class="ml-auto px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold hover:bg-neutral-200 transition">
+            Download PNG
+          </button>
+        </div>
+      </div>
+
+      <!-- Variant C -->
+      <div class="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 flex flex-col gap-4">
+        <div class="aspect-square rounded-[22%] overflow-hidden border border-neutral-800 shadow-2xl icon-box">
+          <svg id="svg-c" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="w-full h-full">
+            <rect class="bg" x="0" y="0" width="1024" height="1024" fill="#000000"/>
+            <path class="fg-stroke" d="M 228 292 L 228 564 A 142 142 0 0 0 512 564 L 512 316 C 512 292 528 278 552 278 L 606 278 C 748 278 824 374 824 512 C 824 650 748 746 606 746" fill="none" stroke="#FFFFFF" stroke-width="96" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-base">C — Continuous Ribbon</h2>
+          <p class="text-xs text-neutral-400 mt-1">Satu tarikan garis geometris yang langsung membentuk U dan D — sleek &amp; arsitektural.</p>
+        </div>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-12 h-12 rounded-full overflow-hidden border border-neutral-700 shrink-0 clone-c"></div>
+          <div class="w-10 h-10 rounded-lg overflow-hidden border border-neutral-700 shrink-0 clone-c"></div>
+          <button onclick="downloadPng('svg-c', 'untouchdesk-ud-c.png')"
+            class="ml-auto px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold hover:bg-neutral-200 transition">
+            Download PNG
+          </button>
+        </div>
+      </div>
+      <!-- Variant G -->
+      <div class="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 flex flex-col gap-4">
+        <div class="aspect-square rounded-[22%] overflow-hidden border border-neutral-800 shadow-2xl icon-box">
+          <svg id="svg-g" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="w-full h-full">
+            <rect class="bg" x="0" y="0" width="1024" height="1024" fill="#000000"/>
+            <rect class="fg" x="172" y="748" width="680" height="44" rx="22" fill="#FFFFFF"/>
+            <path class="fg" d="M 196 248 L 302 248 L 302 528 C 302 588 342 618 402 618 L 476 618 L 476 706 L 364 706 C 258 706 196 644 196 534 Z" fill="#FFFFFF"/>
+            <rect class="fg" x="406" y="514" width="70" height="156" fill="#FFFFFF"/>
+            <path class="fg" d="M 406 490 Q 406 462 434 462 L 448 462 Q 476 462 476 490 L 476 520 L 406 520 Z" fill="#FFFFFF"/>
+            <path class="fg" d="M 548 248 L 632 248 C 782 248 852 356 852 478 C 852 600 782 706 632 706 L 548 706 Z M 646 350 L 646 604 C 720 600 746 550 746 478 C 746 406 720 354 646 350 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+            <rect class="fg" x="646" y="454" width="112" height="44" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-base">G — Empty Chair &amp; Desk (Evolusi A)</h2>
+          <p class="text-xs text-neutral-400 mt-1">U = kursi kerja kosong tampak samping, D = meja melengkung dengan garis permukaan, disatukan garis lantai.</p>
+        </div>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-12 h-12 rounded-full overflow-hidden border border-neutral-700 shrink-0 clone-g"></div>
+          <div class="w-10 h-10 rounded-lg overflow-hidden border border-neutral-700 shrink-0 clone-g"></div>
+          <button onclick="downloadPng('svg-g', 'untouchdesk-ud-g.png')"
+            class="ml-auto px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold hover:bg-neutral-200 transition">
+            Download PNG
+          </button>
+        </div>
+      </div>
+
+      <!-- Variant H -->
+      <div class="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 flex flex-col gap-4">
+        <div class="aspect-square rounded-[22%] overflow-hidden border border-neutral-800 shadow-2xl icon-box">
+          <svg id="svg-h" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="w-full h-full">
+            <rect class="bg" x="0" y="0" width="1024" height="1024" fill="#000000"/>
+            <path class="fg-stroke" d="M 212 228 L 212 536 A 146 146 0 0 0 504 536 L 504 300 Q 504 260 544 260 L 596 260 C 750 260 828 360 828 494 C 828 628 750 728 596 728 L 556 728" fill="none" stroke="#FFFFFF" stroke-width="90" stroke-linecap="square" stroke-linejoin="miter"/>
+            <line class="fg-stroke" x1="506" y1="494" x2="778" y2="494" stroke="#FFFFFF" stroke-width="56" stroke-linecap="round"/>
+            <line class="fg-stroke" x1="172" y1="818" x2="852" y2="818" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-base">H — Chair-to-Desk Flow (Evolusi C)</h2>
+          <p class="text-xs text-neutral-400 mt-1">Satu tarikan garis pita membentuk kursi (U) mengalir menjadi meja kerja (D) lengkap dengan garis permukaan &amp; lantai.</p>
+        </div>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-12 h-12 rounded-full overflow-hidden border border-neutral-700 shrink-0 clone-h"></div>
+          <div class="w-10 h-10 rounded-lg overflow-hidden border border-neutral-700 shrink-0 clone-h"></div>
+          <button onclick="downloadPng('svg-h', 'untouchdesk-ud-h.png')"
+            class="ml-auto px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold hover:bg-neutral-200 transition">
+            Download PNG
+          </button>
+        </div>
+      </div>
+
+      <!-- Variant I -->
+      <div class="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 flex flex-col gap-4">
+        <div class="aspect-square rounded-[22%] overflow-hidden border border-neutral-800 shadow-2xl icon-box">
+          <svg id="svg-i" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="w-full h-full">
+            <rect class="bg" x="0" y="0" width="1024" height="1024" fill="#000000"/>
+            <path class="fg" d="M 206 254 L 302 254 L 302 560 Q 302 622 364 622 L 402 622 Q 406 622 406 618 L 406 516 Q 406 476 446 476 L 454 476 Q 494 476 494 516 L 494 716 L 354 716 Q 206 716 206 568 Z" fill="#FFFFFF"/>
+            <path class="fg" d="M 556 254 L 638 254 C 786 254 854 358 854 485 C 854 612 786 716 638 716 L 556 716 Z M 652 350 L 652 620 C 724 616 750 562 750 485 C 750 408 724 354 652 350 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+            <rect class="fg" x="646" y="466" width="122" height="44" fill="#FFFFFF"/>
+            <circle class="fg" cx="450" cy="368" r="40" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-base">I — Chair, Cursor Dot &amp; Desk</h2>
+          <p class="text-xs text-neutral-400 mt-1">Kursi kosong + titik kursor melayang di atas dudukan + meja melengkung di samping.</p>
+        </div>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-12 h-12 rounded-full overflow-hidden border border-neutral-700 shrink-0 clone-i"></div>
+          <div class="w-10 h-10 rounded-lg overflow-hidden border border-neutral-700 shrink-0 clone-i"></div>
+          <button onclick="downloadPng('svg-i', 'untouchdesk-ud-i.png')"
+            class="ml-auto px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold hover:bg-neutral-200 transition">
+            Download PNG
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function syncClones() {
+      for (const id of ['a', 'b', 'c', 'g', 'h', 'i']) {
+        const src = document.getElementById('svg-' + id);
+        document.querySelectorAll('.clone-' + id).forEach((el) => {
+          el.innerHTML = src.outerHTML.replace(`id="svg-${id}"`, '');
+        });
+      }
+    }
+    syncClones();
+
+    let inverted = false;
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      inverted = !inverted;
+      const bg = inverted ? '#FFFFFF' : '#000000';
+      const fg = inverted ? '#000000' : '#FFFFFF';
+      document.querySelectorAll('svg .bg').forEach((e) => e.setAttribute('fill', bg));
+      document.querySelectorAll('svg .fg').forEach((e) => e.setAttribute('fill', fg));
+      document.querySelectorAll('svg .fg-stroke').forEach((e) => e.setAttribute('stroke', fg));
+      document.querySelectorAll('svg .bg-stroke').forEach((e) => e.setAttribute('stroke', bg));
+      syncClones();
+    });
+
+    function downloadPng(svgId, filename) {
+      const svg = document.getElementById(svgId);
+      const data = new XMLSerializer().serializeToString(svg);
+      const url = URL.createObjectURL(new Blob([data], { type: 'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024;
+        canvas.height = 1024;
+        canvas.getContext('2d').drawImage(img, 0, 0, 1024, 1024);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.download = filename;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

@@ -18,6 +18,9 @@
   </a>
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android-1A1A1A?style=for-the-badge" alt="Platform" />
   <img src="https://img.shields.io/badge/Connection-LAN%20%7C%20Internet%20%7C%20Tailscale-1A1A1A?style=for-the-badge" alt="Connection" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-GPL--3.0-1A1A1A?style=for-the-badge" alt="License: GPL-3.0" />
+  </a>
 </p>
 
 <p align="center">
@@ -26,8 +29,8 @@
 
 ---
 
-> This repository is dedicated to **PC installer distribution (`UntouchDesk Host`)** and user documentation.
-> The **UntouchDesk** Android app will be published separately on the **Google Play Store**.
+> **UntouchDesk is 100% free and open source under the [GNU GPL-3.0 License](LICENSE)** — no ads and no in-app purchases.
+> Full source code for the PC host (`host-rust/`, `host-desktop-flutter/`), Android client (`client-flutter/`), and signaling server (`signaling-server/`) lives in this repository. Prebuilt PC installers remain available under **[Releases](https://github.com/bagusanugrah/UntouchDesk/releases/latest)**.
 
 ## Key Features
 
@@ -171,7 +174,7 @@ If your regular internet or mobile network feels sluggish, **Tailscale** mode of
 - **Volume Button (Dock)**: Tap the speaker icon to open a live `0–100%` volume slider with one-tap mute/unmute.
 - **Scroll Pad (Dock)**: Opens a semi-transparent centered box strictly for smooth vertical & horizontal scrolling (no clicks).
 - **Direct Keyboard (Dock)**: Type straight into any active field on your PC in real time (supports Backspace, Enter, emoji, `PrtSc`, and sticky `Ctrl`/`Alt`/`Shift`/`Win` shortcuts — tap a modifier again to release it).
-- **Power Menu (Top-Right)**: Dim PC screen (`0%`), restore brightness (`60%`), **Lock Screen**, **Sleep**, **Restart**, or **Shut Down** your PC.
+- **Power Menu (Dock)**: Dim PC screen (`0%`), restore brightness (`60%`), **Lock Screen**, **Sleep**, **Restart**, or **Shut Down** your PC.
 - **Auto-Rotate & Dock**: Tilt your phone to switch automatically between Portrait and full-screen Landscape. In Landscape, the dock auto-hides after 4 seconds — swipe up from the bottom edge to bring it back.
 
 ---
@@ -204,7 +207,43 @@ If your regular internet or mobile network feels sluggish, **Tailscale** mode of
 
 ---
 
+## Contributing
+
+UntouchDesk is open source so anyone can inspect, improve, and fix it — **especially network path selection** (reliably keeping **LAN** on the same Wi-Fi and Android hotspot/tethering instead of falling back to `P2P`/Internet).
+
+See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the full guide, project structure, and build steps.
+
+### Quick Start for Contributors
+
+1. **Fork & clone** this repository, then create a feature branch:
+   ```bash
+   git clone https://github.com/<your-username>/UntouchDesk.git
+   cd UntouchDesk
+   git checkout -b fix/my-improvement
+   ```
+2. **Build & test the component you want to work on:**
+   - **PC Backend (`host-rust/`):** `cd host-rust && cargo test && cargo build --release`
+   - **PC Desktop GUI (`host-desktop-flutter/`):** `cd host-desktop-flutter && flutter pub get && flutter test && flutter build linux --release` *(or `windows`)*
+   - **Android App (`client-flutter/`):** `cd client-flutter && flutter pub get && flutter analyze && flutter test && flutter build apk --release`
+   - **Signaling Server (`signaling-server/`):** `cd signaling-server && npm install --omit=dev && node server.mjs`
+3. **Key files for the path-selection issue:**
+   - `client-flutter/lib/services/remote_session.dart` — signaling URL fallback, network switch handling, heartbeat/ICE restart
+   - `host-rust/src/signaling.rs` & `host-rust/src/session.rs` — host signaling, WebRTC peer connection, ICE candidates, RTCP PLI
+   - `host-desktop-flutter/lib/services/host_manager.dart` — connection modes, local IP discovery, Tailscale detection
+   - `signaling-server/server.mjs` & `signaling-server/worker.js` — local and Cloudflare Worker signaling servers
+4. **Open a Pull Request** describing what changed, why, and which OS/network setups you tested.
+
+---
+
+## License
+
+Licensed under the **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)**.
+
+---
+
 <p align="center">
   Built by <strong>Bagus Anugrah</strong> &bull;
+  <a href="CONTRIBUTING.md">Contributing</a> &bull;
+  <a href="LICENSE">GPL-3.0 License</a> &bull;
   <a href="https://github.com/bagusanugrah/UntouchDesk/releases">Releases</a>
 </p>

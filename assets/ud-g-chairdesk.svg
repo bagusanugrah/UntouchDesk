@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- UntouchDesk "UD" — Variant G: Empty Chair & Desk (Evolution of A — Pure Swiss B&W) -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#000000"/>
+
+  <!-- Subtle architectural floor line unifying Chair (U) and Desk (D) -->
+  <rect x="172" y="748" width="680" height="44" rx="22" fill="#FFFFFF"/>
+
+  <!-- LEFT (U) = Minimalist Side-View Desk Chair (tall backrest on left, deep seat curve, short front edge) -->
+  <!-- Kept cleanly detached from the desk AND slightly floating/anchored to floor line -->
+  <path d="M 196 248
+           L 302 248
+           L 302 528
+           C 302 588 342 618 402 618
+           L 476 618
+           L 476 706
+           L 364 706
+           C 258 706 196 644 196 534
+           Z"
+        fill="#FFFFFF"/>
+  <!-- Clean crisp front seat-lip notch rising slightly to read unmistakably as "U" -->
+  <rect x="406" y="514" width="70" height="156" rx="0" fill="#FFFFFF"/>
+  <path d="M 406 490 Q 406 462 434 462 L 448 462 Q 476 462 476 490 L 476 520 L 406 520 Z" fill="#FFFFFF"/>
+
+  <!-- RIGHT (D) = Sleek Curved Workstation Desk (vertical spine on left, bold arched desk hood on right) -->
+  <path d="M 548 248
+           L 632 248
+           C 782 248 852 356 852 478
+           C 852 600 782 706 632 706
+           L 548 706
+           Z
+           M 646 350
+           L 646 604
+           C 720 600 746 550 746 478
+           C 746 406 720 354 646 350
+           Z"
+        fill="#FFFFFF" fill-rule="evenodd"/>
+  <!-- Crisp desk-top horizontal accent cut inside D counter (subtle ergonomic shelf hint) -->
+  <rect x="646" y="454" width="112" height="44" fill="#FFFFFF"/>
+</svg>

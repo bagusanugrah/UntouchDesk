@@ -18,6 +18,9 @@
   </a>
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android-1A1A1A?style=for-the-badge" alt="Platform" />
   <img src="https://img.shields.io/badge/Koneksi-LAN%20%7C%20Internet%20%7C%20Tailscale-1A1A1A?style=for-the-badge" alt="Connection" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-GPL--3.0-1A1A1A?style=for-the-badge" alt="License: GPL-3.0" />
+  </a>
 </p>
 
 <p align="center">
@@ -26,8 +29,8 @@
 
 ---
 
-> Repositori ini khusus untuk **distribusi installer PC (`UntouchDesk Host`)** dan dokumentasi pengguna.
-> Aplikasi Android **UntouchDesk** akan dipublikasikan secara terpisah melalui **Google Play Store**.
+> **UntouchDesk 100% gratis dan open-source di bawah lisensi [GNU GPL-3.0](LICENSE)** — tanpa iklan dan tanpa pembelian dalam aplikasi.
+> Seluruh source code untuk host PC (`host-rust/`, `host-desktop-flutter/`), aplikasi Android (`client-flutter/`), dan signaling server (`signaling-server/`) tersedia di repositori ini. Installer PC siap pakai tetap tersedia di halaman **[Releases](https://github.com/bagusanugrah/UntouchDesk/releases/latest)**.
 
 ## Fitur Utama
 
@@ -171,7 +174,7 @@ Kalau koneksi internet biasa atau jaringan seluler terasa kurang lancar, mode **
 - **Tombol Volume (Dock)**: Tap ikon speaker untuk membuka slider volume `0–100%` beserta tombol bisukan/bunyikan.
 - **Scroll Pad (Dock)**: Memunculkan kotak semi-transparan di tengah layar khusus untuk scroll vertikal & horizontal tanpa memicu klik.
 - **Keyboard Langsung (Dock)**: Ketik langsung ke kolom aktif di PC secara real-time (mendukung Backspace, Enter, emoji, `PrtSc`, dan shortcut tahan `Ctrl`/`Alt`/`Shift`/`Win` — tap lagi untuk melepas).
-- **Menu Power (Pojok Kanan Atas)**: Layar PC gelap (`0%`), normalin brightness (`60%`), **Lock Screen**, **Sleep**, **Restart**, atau **Matikan PC**.
+- **Menu Power (Dock)**: Layar PC gelap (`0%`), normalin brightness (`60%`), **Lock Screen**, **Sleep**, **Restart**, atau **Matikan PC**.
 - **Rotasi Otomatis & Dock**: Miringkan HP untuk otomatis pindah antara Portrait dan Landscape layar penuh. Di Landscape, dock otomatis sembunyi setelah 4 detik — geser ke atas dari tepi bawah untuk memunculkannya kembali.
 
 ---
@@ -204,7 +207,43 @@ Kalau koneksi internet biasa atau jaringan seluler terasa kurang lancar, mode **
 
 ---
 
+## Kontribusi
+
+UntouchDesk dibuka sebagai proyek open-source agar siapa pun bisa ikut memeriksa, memperbaiki, dan mengembangkannya — **terutama masalah pemilihan jalur koneksi** (memastikan mode **LAN** tetap lewat jaringan lokal saat satu WiFi maupun tethering/hotspot Android, tidak belok ke `P2P`/Internet).
+
+Baca panduan lengkap, struktur folder, dan detail build di **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+
+### Panduan Cepat Kontribusi
+
+1. **Fork & clone** repositori ini, lalu buat branch baru:
+   ```bash
+   git clone https://github.com/<username-kamu>/UntouchDesk.git
+   cd UntouchDesk
+   git checkout -b fix/nama-perbaikan
+   ```
+2. **Build & jalankan test sesuai bagian yang diubah:**
+   - **Engine PC (`host-rust/`):** `cd host-rust && cargo test && cargo build --release`
+   - **GUI Desktop PC (`host-desktop-flutter/`):** `cd host-desktop-flutter && flutter pub get && flutter test && flutter build linux --release` *(atau `windows`)*
+   - **Aplikasi Android (`client-flutter/`):** `cd client-flutter && flutter pub get && flutter analyze && flutter test && flutter build apk --release`
+   - **Signaling Server (`signaling-server/`):** `cd signaling-server && npm install --omit=dev && node server.mjs`
+3. **File utama untuk masalah pemilihan jalur:**
+   - `client-flutter/lib/services/remote_session.dart` — fallback URL signaling, pindah jaringan, heartbeat/ICE restart
+   - `host-rust/src/signaling.rs` & `host-rust/src/session.rs` — signaling host, WebRTC peer connection, kandidat ICE, RTCP PLI
+   - `host-desktop-flutter/lib/services/host_manager.dart` — mode koneksi, deteksi IP lokal, status Tailscale
+   - `signaling-server/server.mjs` & `signaling-server/worker.js` — signaling server lokal dan Cloudflare Worker
+4. **Kirim Pull Request** dengan penjelasan perubahan, alasan, dan kondisi OS/jaringan tempat kamu mengujinya.
+
+---
+
+## Lisensi
+
+Dirilis di bawah lisensi **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)**.
+
+---
+
 <p align="center">
   Dibuat oleh <strong>Bagus Anugrah</strong> &bull;
+  <a href="CONTRIBUTING.md">Kontribusi</a> &bull;
+  <a href="LICENSE">Lisensi GPL-3.0</a> &bull;
   <a href="https://github.com/bagusanugrah/UntouchDesk/releases">Releases</a>
 </p>

@@ -1,0 +1,164 @@
+name: Build & Publish PC Installers
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (without v prefix, e.g. 1.0.26)"
+        required: true
+        default: "1.0.26"
+      target:
+        description: "Which installer(s) to build"
+        type: choice
+        required: true
+        default: "all"
+        options:
+          - all
+          - rpm-only
+          - deb-appimage-only
+          - windows-only
+
+jobs:
+  build-linux-deb-appimage:
+    if: github.event_name == 'push' || github.event.inputs.target == 'all' || github.event.inputs.target == 'deb-appimage-only'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+
+      - name: Build signaling deps, Rust host, and Flutter Linux app
+        run: |
+          VERSION="${{ github.event.inputs.version || github.ref_name }}"
+          VERSION="${VERSION#v}"
+          (cd signaling-server && npm install --no-audit --no-fund --omit=dev)
+          (cd host-rust && cargo build --release)
+          (cd host-desktop-flutter && flutter pub get && flutter build linux --release --dart-define=APP_VERSION="$VERSION")
+
+      - name: Build .deb and .AppImage
+        run: |
+          VERSION="${{ github.event.inputs.version || github.ref_name }}"
+          VERSION="${VERSION#v}"
+          bash packaging/linux/build-deb.sh "$VERSION"
+          bash packaging/linux/build-appimage.sh "$VERSION"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-deb-appimage
+          path: |
+            dist/*.deb
+            dist/*.AppImage
+
+  build-linux-rpm:
+    if: github.event_name == 'push' || github.event.inputs.target == 'all' || github.event.inputs.target == 'rpm-only'
+    runs-on: ubuntu-24.04
+    container: fedora:41
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Fedora build dependencies
+        run: |
+          dnf install -y git curl xz tar gzip zstd unzip which findutils file make gcc gcc-c++ clang cmake ninja-build pkgconf-pkg-config gtk3-devel xz-devel rpm-build nodejs npm
+      - name: Install Rust & Flutter
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          echo "/opt/flutter/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 -b stable https://github.com/flutter/flutter.git /opt/flutter
+          git config --global --add safe.directory /opt/flutter
+      - name: Build RPM package
+        run: |
+          export PATH="$HOME/.cargo/bin:/opt/flutter/bin:$PATH"
+          if [ -f "$HOME/.cargo/env" ]; then source "$HOME/.cargo/env"; fi
+          echo "HOME=$HOME"
+          command -v cargo && cargo --version
+          command -v flutter && flutter --version
+          VERSION="${{ github.event.inputs.version || github.ref_name }}"
+          VERSION="${VERSION#v}"
+          (cd signaling-server && npm install --no-audit --no-fund --omit=dev)
+          (cd host-rust && cargo build --release)
+          (cd host-desktop-flutter && flutter pub get && flutter build linux --release --dart-define=APP_VERSION="$VERSION")
+          TOPDIR="$HOME/rpmbuild"
+          mkdir -p "$TOPDIR"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+          cp -a host-desktop-flutter/build/linux/x64/release/bundle "$TOPDIR/SOURCES/bundle"
+          cp -a host-rust/target/release/untouchdesk-engine "$TOPDIR/SOURCES/untouchdesk-engine"
+          cp -a signaling-server "$TOPDIR/SOURCES/signaling-server"
+          cp -a assets/untouchdesk-ud-512.png "$TOPDIR/SOURCES/untouchdesk-ud-512.png"
+          rpmbuild -bb --define "_topdir $TOPDIR" --define "pkg_version $VERSION" packaging/linux/untouchdesk.spec
+          mkdir -p dist
+          cp "$TOPDIR"/RPMS/x86_64/*.rpm "dist/UntouchDesk-Host-${VERSION}-x86_64.rpm"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-rpm
+          path: dist/*.rpm
+
+  build-windows:
+    if: github.event_name == 'push' || github.event.inputs.target == 'all' || github.event.inputs.target == 'windows-only'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build signaling deps, Rust host, and Flutter Windows app
+        shell: pwsh
+        run: |
+          $version = "${{ github.event.inputs.version || github.ref_name }}".TrimStart("v")
+          Push-Location signaling-server; npm install --no-audit --no-fund --omit=dev; Pop-Location
+          Push-Location host-rust; cargo build --release; Pop-Location
+          Push-Location host-desktop-flutter; flutter pub get; flutter build windows --release --dart-define=APP_VERSION="$version"; Pop-Location
+
+      - name: Build Windows installer (.exe) with Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $version = "${{ github.event.inputs.version || github.ref_name }}".TrimStart("v")
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$version" packaging\windows\untouchdesk.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: dist/*.exe
+
+  publish-public-release:
+    needs: [build-linux-deb-appimage, build-linux-rpm, build-windows]
+    if: github.event_name == 'push' || github.event.inputs.target == 'all'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Publish installers to public UntouchDesk repo
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.version || github.ref_name }}"
+          [[ "$TAG" != v* ]] && TAG="v$TAG"
+          if [ -z "$GH_TOKEN" ]; then
+            echo "Set secret PUBLIC_RELEASE_TOKEN in UntouchDesk-sourcecode to auto-publish to bagusanugrah/UntouchDesk."
+            ls -lh release-assets/
+            exit 0
+          fi
+          gh release create "$TAG" release-assets/* \
+            --repo bagusanugrah/UntouchDesk \
+            --title "UntouchDesk Host $TAG" \
+            --notes "PC installers for Linux (.rpm, .deb, .AppImage) and Windows (.exe). Download UntouchDesk for Android separately." \
+            --latest

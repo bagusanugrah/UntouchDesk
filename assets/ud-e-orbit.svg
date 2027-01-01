@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- UntouchDesk "UD" — Variant E: Toyota-Style Unified Crest (U cradle holds untouched D screen in pure symmetry!) -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#000000"/>
+
+  <!-- Outer U = protective "untouch" ring / cradle hugging the space without touching the D inside -->
+  <path d="M 206 250
+           L 206 534
+           C 206 720 342 842 512 842
+           C 682 842 818 720 818 534
+           L 818 250"
+        fill="none" stroke="#FFFFFF" stroke-width="76" stroke-linecap="round"/>
+
+  <!-- Inner floating D optically centered inside U (representing the hovering untouched desktop!) -->
+  <g transform="translate(-22, 0)">
+    <path d="M 378 242
+             L 476 242
+             C 626 242 706 342 706 472
+             C 706 602 626 702 476 702
+             L 378 702
+             Z
+             M 464 332
+             L 464 612
+             C 554 612 608 558 608 472
+             C 608 386 554 332 464 332
+             Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+    <!-- Floating remote cursor node centered inside the counter of D -->
+    <circle cx="526" cy="472" r="32" fill="#FFFFFF"/>
+  </g>
+</svg>

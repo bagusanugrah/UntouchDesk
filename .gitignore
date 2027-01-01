@@ -1,2 +1,45 @@
+# Rust build artifacts
+host-rust/target/
+tools/applog-reader/target/
+**/__pycache__/
+
+# Node dependencies & Wrangler local state
+signaling-server/node_modules/
+signaling-server/.wrangler/
+
+# Flutter & Android build artifacts
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/android/.gradle/
+**/android/local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+*.apk
+*.aab
+*.iml
+
+# Linux & Windows build outputs
+**/linux/flutter/ephemeral/
+**/windows/flutter/ephemeral/
+
+# Local logs, keys, and runtime state
+installer/*.log
+installer/.install_ok
+host_state.json
+desktop_prefs.json
+.env
+.env.*
+*.key
+*.pem
+
+# Release & packaging outputs
+dist/
+packaging/linux/appimagetool-*.AppImage
+
+# Temporary editor / OS files
 .DS_Store
 Thumbs.db

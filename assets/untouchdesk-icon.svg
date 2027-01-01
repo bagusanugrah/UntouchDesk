@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- UntouchDesk Official Icon — Variant C: Continuous Ribbon "UD" (100% Custom Vector, Pure B&W) -->
+  <rect x="0" y="0" width="1024" height="1024" rx="224" ry="224" fill="#000000"/>
+  <rect x="26" y="26" width="972" height="972" rx="198" ry="198"
+        fill="none" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.16"/>
+  <path d="M 228 292
+           L 228 564
+           A 142 142 0 0 0 512 564
+           L 512 316
+           C 512 292 528 278 552 278
+           L 606 278
+           C 748 278 824 374 824 512
+           C 824 650 748 746 606 746"
+        fill="none" stroke="#FFFFFF" stroke-width="96" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

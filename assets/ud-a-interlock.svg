@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- UntouchDesk "UD" Monogram — Variant A: Interlock (Pure B&W) -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#000000"/>
+
+  <!-- Geometric U (sharp top-right cut into D spine) -->
+  <path d="M 196 292 L 316 292 L 316 558 C 316 626 364 662 426 662 C 470 662 504 644 522 608 L 522 728 C 488 756 446 772 396 772 C 266 772 196 688 196 560 Z"
+        fill="#FFFFFF"/>
+
+  <!-- Detached interlocking vertical spine + crisp rounded D bowl (negative-space gap = "Untouch") -->
+  <path d="M 556 266 L 642 266 C 788 266 870 368 870 512 C 870 656 788 758 642 758 L 556 758 Z
+           M 664 374 L 664 650 C 728 646 754 596 754 512 C 754 428 728 378 664 374 Z"
+        fill="#FFFFFF" fill-rule="evenodd"/>
+
+  <!-- Subtle diagonal "untouched" slash separating the stems optically -->
+  <line x1="510" y1="220" x2="554" y2="804" stroke="#000000" stroke-width="28"/>
+
+  <!-- Re-draw the U left-stem inner edge cleanly + crisp floating D dot/accent? No, keep pure & razor sharp! -->
+</svg>

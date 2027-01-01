@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <!-- Android 12+ dark splash vector logo: normal sleek size, infinitely sharp -->
+    <group
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="0.40"
+        android:scaleY="0.40">
+        <path
+            android:pathData="M 228 292 L 228 564 A 142 142 0 0 0 512 564 L 512 316 C 512 292 528 278 552 278 L 606 278 C 748 278 824 374 824 512 C 824 650 748 746 606 746"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="square"
+            android:strokeLineJoin="miter"
+            android:strokeWidth="96" />
+    </group>
+</vector>

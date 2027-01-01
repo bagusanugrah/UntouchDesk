@@ -1,0 +1,99 @@
+name: Build AppLog Reader Installers
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Reader version (without v prefix, e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+      target:
+        description: "Which installer(s) to build"
+        type: choice
+        required: true
+        default: "all"
+        options:
+          - all
+          - rpm-only
+          - deb-appimage-only
+          - windows-only
+
+jobs:
+  build-reader-deb-appimage:
+    if: github.event.inputs.target == 'all' || github.event.inputs.target == 'deb-appimage-only'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build applog-decrypt, .deb, and .AppImage
+        run: |
+          VERSION="${{ github.event.inputs.version }}"
+          VERSION="${VERSION#v}"
+          (cd tools/applog-reader && cargo build --release)
+          bash packaging/applog-reader/build-deb.sh "$VERSION"
+          bash packaging/applog-reader/build-appimage.sh "$VERSION"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: applog-reader-linux-deb-appimage
+          path: |
+            dist/*.deb
+            dist/*.AppImage
+
+  build-reader-rpm:
+    if: github.event.inputs.target == 'all' || github.event.inputs.target == 'rpm-only'
+    runs-on: ubuntu-24.04
+    container: fedora:41
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Fedora build dependencies
+        run: |
+          dnf install -y curl gcc make rpm-build which findutils
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Build RPM package
+        run: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          if [ -f "$HOME/.cargo/env" ]; then source "$HOME/.cargo/env"; fi
+          VERSION="${{ github.event.inputs.version }}"
+          VERSION="${VERSION#v}"
+          (cd tools/applog-reader && cargo build --release)
+          TOPDIR="$HOME/rpmbuild"
+          mkdir -p "$TOPDIR"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+          cp -a tools/applog-reader/target/release/applog-decrypt "$TOPDIR/SOURCES/applog-decrypt"
+          cp -a tools/applog-reader/applog_viewer.py "$TOPDIR/SOURCES/applog_viewer.py"
+          cp -a assets/untouchdesk-ud-512.png "$TOPDIR/SOURCES/untouchdesk-ud-512.png"
+          rpmbuild -bb --define "_topdir $TOPDIR" --define "pkg_version $VERSION" packaging/applog-reader/applog-reader.spec
+          mkdir -p dist
+          cp "$TOPDIR"/RPMS/x86_64/*.rpm "dist/AppLog-Reader-${VERSION}-x86_64.rpm"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: applog-reader-linux-rpm
+          path: dist/*.rpm
+
+  build-reader-windows:
+    if: github.event.inputs.target == 'all' || github.event.inputs.target == 'windows-only'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build applog-decrypt.exe and Inno Setup installer
+        shell: pwsh
+        run: |
+          $VERSION = "${{ github.event.inputs.version }}".TrimStart("v")
+          Push-Location tools/applog-reader
+          cargo build --release
+          Pop-Location
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y
+          }
+          & $iscc "/DAppVersion=$VERSION" "packaging\applog-reader\applog-reader.iss"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: applog-reader-windows
+          path: dist/*.exe

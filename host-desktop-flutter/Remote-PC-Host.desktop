@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=UntouchDesk Host
+Comment=Kendalikan PC dari HP Android (QR Pairing & WebRTC)
+Exec=/home/bagusanugrah/Documents/remote-pc/host-desktop-flutter/build/linux/x64/release/bundle/remote_pc_host_app
+Path=/home/bagusanugrah/Documents/remote-pc
+Icon=/home/bagusanugrah/Documents/remote-pc/assets/untouchdesk-icon-512.png
+Terminal=false
+Type=Application
+Categories=Utility;Network;RemoteAccess;
