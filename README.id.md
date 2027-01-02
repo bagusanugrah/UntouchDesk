@@ -27,6 +27,12 @@
   <sub>Baru pertama kali buka GitHub? Klik tombol <strong>Download for PC</strong> di atas, gulir ke bagian <strong>Assets</strong>, lalu pilih installer sesuai PC kamu (<code>.exe</code> untuk Windows, <code>.deb</code> untuk Ubuntu/Mint, <code>.rpm</code> untuk Fedora, atau <code>.AppImage</code> untuk Linux lainnya).</sub>
 </p>
 
+<p align="center">
+  <a href="https://anugrah-dev.web.id/support" target="_blank" rel="noopener noreferrer">
+    <img src="https://anugrah-dev.web.id/f/514e60be" alt="Dukung UntouchDesk" width="260" />
+  </a>
+</p>
+
 ---
 
 > **UntouchDesk 100% gratis dan open-source di bawah lisensi [GNU GPL-3.0](LICENSE)** — tanpa iklan dan tanpa pembelian dalam aplikasi.

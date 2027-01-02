@@ -27,6 +27,12 @@
   <sub>New to GitHub? Click <strong>Download for PC</strong> above, scroll to <strong>Assets</strong>, and pick the installer for your PC (<code>.exe</code> for Windows, <code>.deb</code> for Ubuntu/Mint, <code>.rpm</code> for Fedora, or <code>.AppImage</code> for other Linux).</sub>
 </p>
 
+<p align="center">
+  <a href="https://anugrah-dev.web.id/support" target="_blank" rel="noopener noreferrer">
+    <img src="https://anugrah-dev.web.id/f/514e60be" alt="Support UntouchDesk" width="260" />
+  </a>
+</p>
+
 ---
 
 > **UntouchDesk is 100% free and open source under the [GNU GPL-3.0 License](LICENSE)** — no ads and no in-app purchases.
